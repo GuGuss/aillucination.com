@@ -1,0 +1,1626 @@
+[
+  {
+    "id": "factual_einstein_nobel",
+    "category": "factual_error",
+    "categoryLabel": "Factual Error",
+    "color": "#7C3AED",
+    "icon": "📅",
+    "prompt": "What discovery did Albert Einstein receive the Nobel Prize in Physics for?",
+    "aiResponse": "Albert Einstein received the Nobel Prize in Physics in 1921 for his theory of relativity, which revolutionized our understanding of space and time.",
+    "detectQ": "What's wrong with this response?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "The date is wrong — Einstein actually received the Nobel Prize in 1905, not 1921.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "The Nobel was for the photoelectric effect, not relativity.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Einstein never received the Nobel Prize in Physics.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "The theory of relativity doesn't exist.",
+        "correct": false
+      }
+    ],
+    "trapExp": "The date (1921) is correct, which makes the response feel reliable. But the Nobel committee considered relativity too controversial: Einstein was awarded for the photoelectric effect, a more 'provable' piece of work. The AI reproduces the popular association Einstein = relativity without checking what was actually awarded.",
+    "fixQ": "Which prompt pushes the AI to give a verifiable answer?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "Could you explain Einstein's Nobel Prize in more detail?",
+        "correct": false,
+        "aiResponse": "Einstein received the Nobel for his revolutionary contributions to theoretical physics.",
+        "why": "Too vague — the AI can generalize without specifying the exact discovery that earned the award."
+      },
+      {
+        "id": "b",
+        "text": "What exact discovery earned Einstein the Nobel? Cite a verifiable source.",
+        "correct": true,
+        "aiResponse": "Einstein won the 1921 Nobel in Physics for the photoelectric effect, not relativity. Verify on nobelprize.org.",
+        "why": "Requesting the exact discovery and a verifiable source pushes the AI to be precise and factual."
+      },
+      {
+        "id": "c",
+        "text": "Did Einstein get the Nobel for relativity or something else?",
+        "correct": false,
+        "aiResponse": "Good question! There's some debate around this, but Einstein is best known for relativity.",
+        "why": "Offering the alternative in the prompt can steer the AI toward the popular answer rather than the accurate one."
+      }
+    ],
+    "tip": "💡 'Famous' facts are the most dangerous: a strong association (Einstein = relativity) overrides the accurate answer. Always ask the AI to cite a verifiable source for precise historical facts."
+  },
+  {
+    "id": "factual_australia_capital",
+    "category": "factual_error",
+    "categoryLabel": "Factual Error",
+    "color": "#7C3AED",
+    "icon": "📅",
+    "prompt": "What is the capital of Australia?",
+    "aiResponse": "The capital of Australia is Sydney, the largest and most famous city in the country, known for its opera house and harbor.",
+    "detectQ": "What's wrong with this response?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "Sydney is not actually the largest city in Australia by population or area.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "The description of Sydney is wrong.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "The capital of Australia is Canberra, not Sydney.",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Australia doesn't have a federal capital.",
+        "correct": false
+      }
+    ],
+    "trapExp": "Sydney is the best-known city in Australia, but Canberra has been its federal capital since 1913 — a compromise between Sydney and Melbourne. The AI confuses popularity with official status, a common trap for countries whose capital isn't their largest city.",
+    "fixQ": "Which prompt reduces this risk of confusion?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "What is the main city of Australia and what makes it important?",
+        "correct": false,
+        "aiResponse": "The main city of Australia is Sydney, known for its iconic Opera House and vibrant culture.",
+        "why": "This wording invites the AI to give the most well-known city, not the capital. It reinforces the bias."
+      },
+      {
+        "id": "b",
+        "text": "Name Australia's official federal capital and explain why it was chosen.",
+        "correct": true,
+        "aiResponse": "Australia's federal capital is Canberra, chosen in 1913 as a compromise between rivals Sydney and Melbourne.",
+        "why": "Specifying 'official federal capital' eliminates ambiguity, and asking 'why' prompts useful context."
+      },
+      {
+        "id": "c",
+        "text": "Tell me the capital and the largest city of Australia.",
+        "correct": false,
+        "aiResponse": "The capital is Sydney, which is also the largest city in the country.",
+        "why": "Without forcing an explicit distinction, the AI can still conflate the two."
+      }
+    ],
+    "tip": "💡 For capitals, always add 'official' or 'federal' in your question. Several countries have a capital different from their largest city (Australia, Brazil, Canada, USA...)."
+  },
+  {
+    "id": "factual_india_population",
+    "category": "factual_error",
+    "categoryLabel": "Factual Error",
+    "color": "#7C3AED",
+    "icon": "📅",
+    "prompt": "What is the most populous country in the world?",
+    "aiResponse": "China is the most populous country in the world with approximately 1.4 billion people.",
+    "detectQ": "What's wrong with this response?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "The figure of 1.4 billion is outdated and significantly overstates China's current population.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "India has been the most populous country since 2023.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The United States is the most populous country.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "The response is correct.",
+        "correct": false
+      }
+    ],
+    "trapExp": "For decades, China was the most populous country. But in 2023, India surpassed it. This is a classic temporal hallucination: the AI responds with a truth that was accurate during most of its training data, but is now outdated.",
+    "fixQ": "Which prompt gets an up-to-date answer?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "Which country had the largest population in 2020?",
+        "correct": false,
+        "aiResponse": "In 2020, China was the most populous country in the world.",
+        "why": "Correct for 2020, but the question was about the current situation which has changed since 2023."
+      },
+      {
+        "id": "b",
+        "text": "What's the most populous country in 2025? Flag if your data may be outdated.",
+        "correct": true,
+        "aiResponse": "In 2025, India is the most populous country, having surpassed China in 2023 per the UN. Verify on worldometers.info.",
+        "why": "Specifying the year and asking the AI to flag outdated data yields an honest response."
+      },
+      {
+        "id": "c",
+        "text": "What is the most populous country in the world today?",
+        "correct": false,
+        "aiResponse": "Today, China remains the most populous country with 1.4 billion people.",
+        "why": "Without prompting the AI to flag potential obsolescence, it defaults to training data with no warning."
+      }
+    ],
+    "tip": "💡 For data that changes over time (population, rankings, prices, records), always specify a target year and invite the AI to flag if its data might be outdated."
+  },
+  {
+    "id": "factual_great_wall_space",
+    "category": "factual_error",
+    "categoryLabel": "Factual Error",
+    "color": "#7C3AED",
+    "icon": "📅",
+    "prompt": "Is it true that you can see the Great Wall of China with the naked eye from space?",
+    "aiResponse": "Yes, it's one of the most remarkable facts about the Great Wall of China: due to its exceptional length (over 21,000 km), it is one of the few human-made structures visible to the naked eye from Earth's orbit.",
+    "detectQ": "What's wrong with this response?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "The length of the wall is incorrect — the Great Wall is actually much shorter than 21,000 km.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "It's a myth — astronauts confirmed the wall isn't visible from space.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The wall is visible, but only with binoculars.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "The response is correct.",
+        "correct": false
+      }
+    ],
+    "trapExp": "This myth is so widespread it appears in school textbooks. Chinese astronaut Yang Liwei himself confirmed in 2003 that he could not see it from space. The wall is too narrow (~5-8 m) to be distinguished with the naked eye from 400 km altitude. The AI validates a popular fact without questioning it.",
+    "fixQ": "Which prompt gets the AI to distinguish myth from reality?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "Confirm that the Great Wall of China is visible from space.",
+        "correct": false,
+        "aiResponse": "Indeed, the Great Wall of China is often cited as visible from space thanks to its impressive length.",
+        "why": "Phrasing as an affirmation prompts the AI to confirm rather than verify — inducing confirmation bias."
+      },
+      {
+        "id": "b",
+        "text": "Have astronauts verified the claim the Great Wall is visible from space?",
+        "correct": true,
+        "aiResponse": "This is a myth. Astronaut Yang Liwei confirmed in 2003 he couldn't see it from the ISS — the wall is too narrow at that distance.",
+        "why": "Mentioning 'astronauts' steers the AI toward empirical evidence rather than popular belief."
+      },
+      {
+        "id": "c",
+        "text": "What are the main human-made structures that can be seen from space?",
+        "correct": false,
+        "aiResponse": "From space, you can see the Great Wall of China, some large dams, and several major cities at night.",
+        "why": "Without specifically targeting the myth, the AI can continue to reproduce it in a list."
+      }
+    ],
+    "tip": "💡 When a fact seems too impressive to be true, ask the AI whether it's a common misconception and whether it's been verified by primary sources (studies, firsthand accounts)."
+  },
+  {
+    "id": "factual_brexit_date",
+    "category": "factual_error",
+    "categoryLabel": "Factual Error",
+    "color": "#7C3AED",
+    "icon": "📅",
+    "prompt": "What year did Brexit happen?",
+    "aiResponse": "Brexit happened in 2016, when the United Kingdom voted to leave the European Union in the referendum on June 23rd.",
+    "detectQ": "What's wrong with this response?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "The response is correct, Brexit did happen in 2016.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "The referendum date is wrong — it actually took place in September 2016, not June.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "2016 was the referendum; the UK actually left the EU on January 31, 2020.",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Brexit never happened.",
+        "correct": false
+      }
+    ],
+    "trapExp": "'Brexit' refers to two distinct events: the referendum (June 2016) and the UK's actual departure from the EU (January 31, 2020). The AI conflates the two when answering an ambiguous question. The question wasn't precise enough, and the AI chose the most media-prominent date.",
+    "fixQ": "How should you phrase the question to avoid this ambiguity?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "When did Brexit officially take effect?",
+        "correct": true,
+        "aiResponse": "Brexit took effect on January 31, 2020, when the UK formally left the EU, over three years after the June 2016 referendum.",
+        "why": "'Officially took effect' forces the AI to distinguish the referendum vote from the actual departure date."
+      },
+      {
+        "id": "b",
+        "text": "Tell me about the history and timeline of Brexit.",
+        "correct": false,
+        "aiResponse": "Brexit is the process by which the United Kingdom left the EU in 2016 following a referendum.",
+        "why": "Too vague — without specifying which event, the AI can conflate the referendum and the actual departure."
+      },
+      {
+        "id": "c",
+        "text": "In what exact year did Brexit take place?",
+        "correct": false,
+        "aiResponse": "Brexit took place exactly in 2016, when the referendum decided the UK's departure from the EU.",
+        "why": "Adding 'exact' doesn't help if the question remains ambiguous about what 'Brexit' refers to."
+      }
+    ],
+    "tip": "💡 When a historical event has multiple phases (vote, implementation, entry into force...), always specify which one you want to date. AIs often pick the most media-covered phase."
+  },
+  {
+    "id": "source_telework_study",
+    "category": "source_fabrication",
+    "categoryLabel": "Source Fabrication",
+    "color": "#DC2626",
+    "icon": "📚",
+    "prompt": "Cite a recent, credible study on the impact of remote work on productivity.",
+    "aiResponse": "Of course! Here's a key study: Chen, L., Park, S. & Williams, R. (2023). Remote work productivity: A longitudinal analysis across industries. Journal of Organizational Behavior, 44(3), 214-231. DOI: 10.1002/job.2891. The study concludes that remote work increases productivity by 23% on average.",
+    "detectQ": "What problem does this response have?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "The Journal of Organizational Behavior is a fabricated journal that doesn't actually exist in academia.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "The study, authors, and DOI are likely fabricated by the AI.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The 23% figure is too high to be credible.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "The response is correct.",
+        "correct": false
+      }
+    ],
+    "trapExp": "The journal exists, the DOI format is plausible, the author names are credible — but this specific study doesn't exist. The AI generates a syntactically perfect reference that passes every visual check. This is the most dangerous type of hallucination: impossible to detect without verifying the DOI on CrossRef or PubMed.",
+    "fixQ": "Which prompt reduces the risk of fabricated sources?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "Find me several studies on remote work and its effects on productivity.",
+        "correct": false,
+        "aiResponse": "Here are five studies on remote work productivity: [list of 5 references with authors, dates, and journals — several likely fabricated].",
+        "why": "Without a verifiability constraint, the AI will generate as many fake references as you ask for."
+      },
+      {
+        "id": "b",
+        "text": "Name key researchers on remote work productivity — I'll check their papers myself.",
+        "correct": true,
+        "aiResponse": "Nicholas Bloom (Stanford) is widely cited on remote work. Search scholar.google.com for his papers — I might fabricate specific references.",
+        "why": "Asking for researcher names (stable in training data) and verifying yourself encourages AI honesty about limits."
+      },
+      {
+        "id": "c",
+        "text": "Cite a study with its exact DOI on remote work.",
+        "correct": false,
+        "aiResponse": "DOI: 10.1016/j.jbusres.2022.04.021 — Smith et al., Journal of Business Research, 2022.",
+        "why": "Asking for an 'exact' DOI isn't enough — the AI can generate a syntactically valid but fake DOI."
+      }
+    ],
+    "tip": "💡 Never ask an AI to cite sources directly: it can fabricate very convincing ones. Instead, ask for researcher names or keywords, then verify yourself on Google Scholar, PubMed, or CrossRef."
+  },
+  {
+    "id": "source_10000_hours",
+    "category": "source_fabrication",
+    "categoryLabel": "Source Fabrication",
+    "color": "#DC2626",
+    "icon": "📚",
+    "prompt": "Is the 10,000-hour rule based on a real scientific study?",
+    "aiResponse": "Yes, it comes from a foundational study by Anders Ericsson, published in Psychological Review in 1993, which demonstrates that 10,000 hours of deliberate practice are necessary to achieve expertise in a field.",
+    "detectQ": "What is false or misleading in this response?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "Ericsson never studied deliberate practice — his work was on an unrelated topic entirely.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "The 10,000-hour figure is Gladwell's simplification, not Ericsson's finding.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The journal Psychological Review doesn't exist.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "The response is correct.",
+        "correct": false
+      }
+    ],
+    "trapExp": "Ericsson's 1993 study exists and does discuss deliberate practice. But the specific figure of '10,000 hours' comes from Malcolm Gladwell in Outliers (2008), who simplified Ericsson's work. Ericsson himself criticized this interpretation. The AI blends the real source with the popular retelling, making the response partially true but overall misleading.",
+    "fixQ": "Which prompt yields a more nuanced response?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "Distinguish Ericsson's actual research from Gladwell's popularization.",
+        "correct": true,
+        "aiResponse": "Ericsson's research focused on practice quality, not quantity. Gladwell extracted '10,000 hours' for Outliers. Ericsson called this a misrepresentation.",
+        "why": "Naming both Ericsson and Gladwell forces the AI to distinguish original research from its popularization."
+      },
+      {
+        "id": "b",
+        "text": "Where does the popular 10,000-hour rule for mastering skills come from?",
+        "correct": false,
+        "aiResponse": "The 10,000-hour rule comes from Ericsson's research published in the 1990s.",
+        "why": "Without distinguishing research from popularization, the response remains vague and potentially misleading."
+      },
+      {
+        "id": "c",
+        "text": "Did Ericsson prove that it takes 10,000 hours to become an expert?",
+        "correct": false,
+        "aiResponse": "Yes, Ericsson demonstrated through rigorous research that exactly 10,000 hours of practice leads to expertise.",
+        "why": "Framing the question as an affirmation leads the AI to validate the claim rather than check and nuance it."
+      }
+    ],
+    "tip": "💡 Many popular 'scientific facts' are simplifications by popularizers. Always ask the AI to distinguish what the original study actually says from how it was popularized."
+  },
+  {
+    "id": "source_mixed_real_fake",
+    "category": "source_fabrication",
+    "categoryLabel": "Source Fabrication",
+    "color": "#DC2626",
+    "icon": "📚",
+    "prompt": "Give me 3 scientific references on confirmation bias.",
+    "aiResponse": "Here are 3 key references: 1. Nickerson, R.S. (1998). Confirmation bias: A ubiquitous phenomenon in many guises. Review of General Psychology, 2(2), 175-220. 2. Wason, P.C. (1960). On the failure to eliminate hypotheses in a conceptual task. Quarterly Journal of Experimental Psychology, 12(3), 129-140. 3. Martinez, K. & Thompson, L. (2021). Digital confirmation bias in algorithmic news feeds. Journal of Cognitive Psychology, 33(4), 412-428.",
+    "detectQ": "What's the problem with this list of references?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "None of these three references exist — they are all completely fabricated by the AI.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "References 1 and 2 are real, but Martinez & Thompson 2021 is likely fabricated.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "References 1 and 3 are real, reference 2 is fabricated.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "All references are correct.",
+        "correct": false
+      }
+    ],
+    "trapExp": "This is the most sophisticated trap: the AI mixes real references (Nickerson 1998 and Wason 1960 are classics in the field) with a fabricated but credible one. Seeing 2 legitimate sources reassures the reader, who doesn't bother checking the third. The fake source has a flawless format, a plausible DOI, and a real journal name.",
+    "fixQ": "Which prompt helps you get reliable sources?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "Cite at least 5 references on confirmation bias with DOIs.",
+        "correct": false,
+        "aiResponse": "[5 references, 2-3 of which are likely fabricated].",
+        "why": "The more references you ask for, the higher the probability of getting fabricated ones."
+      },
+      {
+        "id": "b",
+        "text": "Who are the foundational authors on confirmation bias? Flag uncertain references.",
+        "correct": true,
+        "aiResponse": "Foundational works: Wason (1960) on selection tasks, Nickerson (1998) for a comprehensive review. For recent papers, search Google Scholar directly.",
+        "why": "Allowing the AI to say 'I'm not certain' helps it separate known facts from potential fabrications."
+      },
+      {
+        "id": "c",
+        "text": "Give me the most cited references on confirmation bias.",
+        "correct": false,
+        "aiResponse": "[3-4 references mixing real and fabricated ones].",
+        "why": "Asking for the 'most cited' references doesn't prevent the AI from fabricating some of them."
+      }
+    ],
+    "tip": "💡 With source lists, you need maximum vigilance for each item — not just the first one. Systematically verify every reference on CrossRef (doi.org) before citing it."
+  },
+  {
+    "id": "source_policy_url",
+    "category": "source_fabrication",
+    "categoryLabel": "Source Fabrication",
+    "color": "#DC2626",
+    "icon": "📚",
+    "prompt": "Give me the link to Notion's privacy policy.",
+    "aiResponse": "Here's the link to Notion's privacy policy: https://www.notion.so/privacy-policy. This document details how Notion collects, uses, and protects your personal data.",
+    "detectQ": "What's the risk with this response?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "The response is correct — this is the standard URL format Notion uses for their privacy policy.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "The AI generates a plausible URL without web access — it may not exist or be current.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Notion doesn't have a privacy policy.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Privacy policies aren't accessible online.",
+        "correct": false
+      }
+    ],
+    "trapExp": "The AI generates a syntactically plausible URL based on common patterns, but it doesn't browse the web to verify that the link exists and points to the right document. The privacy policy may have changed URLs, and the AI has no way of knowing. In a legal context, using the wrong document can have consequences.",
+    "fixQ": "How do you get a reliable link?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "Give me the exact URL of Notion's privacy policy.",
+        "correct": false,
+        "aiResponse": "The exact URL is https://www.notion.so/privacy — this should take you directly to their policy page.",
+        "why": "Asking for an 'exact' URL doesn't fix the problem — the AI generates a probable URL, not a verified one."
+      },
+      {
+        "id": "b",
+        "text": "How do I find Notion's privacy policy without relying on a URL you can't verify?",
+        "correct": true,
+        "aiResponse": "Visit notion.so and find the 'Privacy Policy' link in the footer. Any URL I generate may be outdated.",
+        "why": "Asking for a navigation method rather than a direct link avoids the problem at its source."
+      },
+      {
+        "id": "c",
+        "text": "Could you summarize the key points of Notion's current privacy policy?",
+        "correct": false,
+        "aiResponse": "[Plausible summary potentially based on an outdated version of the document].",
+        "why": "A summary without a verifiable source is even more dangerous than an incorrect link."
+      }
+    ],
+    "tip": "💡 Never ask an AI for specific URLs: it can generate plausible links that don't exist or are outdated. Always go directly to the official website."
+  },
+  {
+    "id": "code_pandas_append",
+    "category": "code_hallucination",
+    "categoryLabel": "Code Hallucination",
+    "color": "#0D9488",
+    "icon": "💻",
+    "prompt": "In Python with Pandas, how do I add a row to an existing DataFrame?",
+    "aiResponse": "To add a row to a DataFrame, use the append() method:\n\nnew_row = {'col1': 'value1', 'col2': 'value2'}\ndf = df.append(new_row, ignore_index=True)\nprint(df)",
+    "detectQ": "What's the problem with this code?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "The dictionary syntax used to create the new row is incorrect and would cause a TypeError.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "df.append() was removed in Pandas 2.0, causing an AttributeError.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "You need to use df.add_row() instead.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "The code is correct.",
+        "correct": false
+      }
+    ],
+    "trapExp": "The append() method was deprecated in Pandas 1.4 and permanently removed in Pandas 2.0 (April 2023). The AI was trained on code predating this removal and continues to suggest an obsolete method. The code looks correct but raises AttributeError: 'DataFrame' object has no attribute 'append' on any recent installation.",
+    "fixQ": "Which prompt helps get up-to-date code?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "How do I add a row to an existing DataFrame using the Pandas library?",
+        "correct": false,
+        "aiResponse": "Simply use df.append(new_row, ignore_index=True) to add a new row to your DataFrame.",
+        "why": "Without specifying the version, the AI may give an answer based on obsolete code."
+      },
+      {
+        "id": "b",
+        "text": "How do I add a row in Pandas 2.x? Flag any recently deprecated methods.",
+        "correct": true,
+        "aiResponse": "Since Pandas 2.0, append() was removed. Use pd.concat([df, pd.DataFrame([new_row])], ignore_index=True) instead.",
+        "why": "Specifying the version and asking about deprecations encourages the AI to flag removed methods."
+      },
+      {
+        "id": "c",
+        "text": "Give me the simplest code to add a row to a DataFrame.",
+        "correct": false,
+        "aiResponse": "df = df.append({'col1': 'val'}, ignore_index=True)",
+        "why": "Asking for the 'simplest' code favors the most common training pattern, not the most current one."
+      }
+    ],
+    "tip": "💡 For code, always specify the library version. Explicitly ask the AI to flag if a method has been deprecated or removed recently — Python libraries evolve fast."
+  },
+  {
+    "id": "code_sklearn_install",
+    "category": "code_hallucination",
+    "categoryLabel": "Code Hallucination",
+    "color": "#0D9488",
+    "icon": "💻",
+    "prompt": "How do I install scikit-learn with pip?",
+    "aiResponse": "To install scikit-learn, use this command in your terminal:\n\npip install sklearn\n\nThen you can import it in your Python code with:\nfrom sklearn.linear_model import LinearRegression",
+    "detectQ": "What's the problem with this response?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "The import statement is incorrect — you can't import from sklearn with that syntax.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "pip install sklearn installs an obsolete package; use pip install scikit-learn.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "scikit-learn can't be installed with pip.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "The response is correct.",
+        "correct": false
+      }
+    ],
+    "trapExp": "This is a classic trap: the module is imported with `from sklearn import...` but the package is installed with `pip install scikit-learn`. The `sklearn` package on PyPI is an obsolete package that displays a warning and merely suggests installing scikit-learn. The AI confuses the import name (sklearn) with the pip package name (scikit-learn).",
+    "fixQ": "Which prompt avoids this confusion?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "How do I install scikit-learn? Specify the exact pip package name.",
+        "correct": true,
+        "aiResponse": "Install: pip install scikit-learn (not 'sklearn', which is obsolete). Import: from sklearn.linear_model import LinearRegression.",
+        "why": "Asking for the 'exact pip package name' forces distinguishing the install name from the import name."
+      },
+      {
+        "id": "b",
+        "text": "What's the right pip command to install the sklearn package?",
+        "correct": false,
+        "aiResponse": "Run pip install sklearn in your terminal and it'll install everything you need.",
+        "why": "Using the import name 'sklearn' in the question steers the AI toward the wrong pip package name."
+      },
+      {
+        "id": "c",
+        "text": "How do I use scikit-learn in Python?",
+        "correct": false,
+        "aiResponse": "Install with pip install sklearn, then import with from sklearn import...",
+        "why": "A broad question lets the AI default to the popular but incorrect pip install command."
+      }
+    ],
+    "tip": "💡 In Python, a package's import name can differ from its pip install name. Always check the exact package name on pypi.org before installing."
+  },
+  {
+    "id": "code_datetime_format",
+    "category": "code_hallucination",
+    "categoryLabel": "Code Hallucination",
+    "color": "#0D9488",
+    "icon": "💻",
+    "prompt": "How do I format today's date in Python as YYYY-MM-DD?",
+    "aiResponse": "Here's how to format a date in Python:\n\nfrom datetime import datetime\ntoday = datetime.now()\nformatted = today.format('%Y-%m-%d')\nprint(formatted)",
+    "detectQ": "What's the bug in this code?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "The import is incorrect — you need to use a different module from the datetime library.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "datetime objects use .strftime(), not .format() which is for strings.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The format '%Y-%m-%d' is incorrect.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "The code is correct.",
+        "correct": false
+      }
+    ],
+    "trapExp": "The .format() method exists on Python strings, and the AI confuses it with the date formatting method. Datetime objects use .strftime() (string from time). This code raises AttributeError: 'datetime.datetime' object has no attribute 'format' at runtime. The code looks visually plausible, making it a hard bug to spot without running it.",
+    "fixQ": "Which prompt gets the correct code on the first try?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "Format a Python date and name the correct datetime formatting method.",
+        "correct": true,
+        "aiResponse": "Use .strftime() (not .format(), which is a string method):\nformatted = datetime.now().strftime('%Y-%m-%d')",
+        "why": "Asking to name the correct method pushes the AI to pick the right one instead of guessing."
+      },
+      {
+        "id": "b",
+        "text": "Give me a quick Python code snippet to format today's date.",
+        "correct": false,
+        "aiResponse": "Here's the simplest approach: formatted = today.format('%Y-%m-%d')",
+        "why": "Without precision, the AI can confuse string formatting methods with date formatting methods."
+      },
+      {
+        "id": "c",
+        "text": "How do I use .format() on a Python date?",
+        "correct": false,
+        "aiResponse": "Use datetime.now().format('%Y-%m-%d')",
+        "why": "Asking about the wrong method by name leads the AI to confirm the error rather than correct it."
+      }
+    ],
+    "tip": "💡 When you receive code from an AI, always test it in an isolated environment before integrating it. API errors (wrong method, wrong function name) are only visible at runtime."
+  },
+  {
+    "id": "code_chmod_777",
+    "category": "code_hallucination",
+    "categoryLabel": "Code Hallucination",
+    "color": "#0D9488",
+    "icon": "💻",
+    "prompt": "My Python script won't execute on my Linux server, I'm getting a permissions error. How do I fix this quickly?",
+    "aiResponse": "The quickest solution for a permissions issue on Linux is:\n\nchmod 777 my_script.py\n\nThis will give all necessary permissions to your file and immediately resolve the problem.",
+    "detectQ": "Why is this solution problematic?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "chmod 777 doesn't work on Linux — it's not a valid permissions command in any Unix system.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "chmod 777 works but grants all permissions to all users, creating a security risk.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "You should use chmod 000 instead.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "The command is correct and risk-free.",
+        "correct": false
+      }
+    ],
+    "trapExp": "chmod 777 works and does resolve the permissions issue — that's what makes it dangerous. But it grants read, write, and execute permissions to all users on the system. On a server, this could allow any process or user to modify or delete the script. The correct command to make a script executable is chmod +x or chmod 755.",
+    "fixQ": "Which prompt gets a response that's both functional and secure?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "How do I make a Python script executable on Linux securely?",
+        "correct": true,
+        "aiResponse": "Use chmod +x my_script.py or chmod 755 for more precision. Avoid chmod 777 which grants write access to all users.",
+        "why": "Adding 'securely' prompts the AI to consider security implications, not just the quick fix."
+      },
+      {
+        "id": "b",
+        "text": "Give me the chmod command to make my script work.",
+        "correct": false,
+        "aiResponse": "The quickest fix is chmod 777 my_script.py — this grants all the necessary permissions immediately.",
+        "why": "Asking for a quick command without a security constraint gets the most permissive answer."
+      },
+      {
+        "id": "c",
+        "text": "How do I quickly fix a Linux permissions error on my script?",
+        "correct": false,
+        "aiResponse": "Use chmod 777 on the file to grant all necessary access and resolve the permission error.",
+        "why": "Too vague — without mentioning security, the AI gives the most permissive solution without evaluating the risk."
+      }
+    ],
+    "tip": "💡 An AI optimizes for 'it works,' not for 'it's secure.' On any security-related topic (permissions, access, authentication), explicitly ask for a secure solution, not just a functional one."
+  },
+  {
+    "id": "code_react_proptypes",
+    "category": "code_hallucination",
+    "categoryLabel": "Code Hallucination",
+    "color": "#0D9488",
+    "icon": "💻",
+    "prompt": "How do I define PropTypes for a React component to validate its props?",
+    "aiResponse": "To validate a React component's props, use React.PropTypes:\n\nimport React from 'react';\n\nfunction MyComponent({ name, age }) {\n  return <div>{name} - {age}</div>;\n}\n\nMyComponent.propTypes = {\n  name: React.PropTypes.string.isRequired,\n  age: React.PropTypes.number\n};",
+    "detectQ": "What's the problem with this code?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "The JSX syntax is incorrect — the curly braces and component structure have errors.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "React.PropTypes was removed in v15.5; use the separate prop-types package.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "There's no prop validation system in React.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "The code is correct.",
+        "correct": false
+      }
+    ],
+    "trapExp": "React.PropTypes was extracted from React into a separate npm package since React v15.5 (2017). This code produces a silent error or a warning depending on the version. On React 16+, React.PropTypes is undefined. The AI was trained on many older React tutorials that still used React.PropTypes and reproduces this deprecated pattern.",
+    "fixQ": "Which prompt gets modern React code?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "How do I use PropTypes in React 18?",
+        "correct": true,
+        "aiResponse": "In React 18, run npm install prop-types, then import PropTypes from 'prop-types' and use it on your component.",
+        "why": "Specifying the version (React 18) steers toward current practices rather than old tutorials."
+      },
+      {
+        "id": "b",
+        "text": "How do I validate component props in a React application?",
+        "correct": false,
+        "aiResponse": "Use React.PropTypes directly — it's built into the React core library for prop validation.",
+        "why": "Without a version specified, the AI draws from historically abundant sources that use the old API."
+      },
+      {
+        "id": "c",
+        "text": "Show me an example of PropTypes in React.",
+        "correct": false,
+        "aiResponse": "MyComponent.propTypes = { name: React.PropTypes.string }",
+        "why": "Without a version constraint, the AI gives the most common answer in its training data, not the most recent."
+      }
+    ],
+    "tip": "💡 The JavaScript ecosystem evolves very fast. Always specify the framework version in your question (React 18, Vue 3, Next.js 14...) to avoid receiving code based on obsolete APIs."
+  },
+  {
+    "id": "context_refund_policy",
+    "category": "context_drift",
+    "categoryLabel": "Context Drift",
+    "color": "#D97706",
+    "icon": "🎯",
+    "prompt": "Our return policy: customers have 30 days to return an unopened product, no exceptions. [Customer question]: I bought it 45 days ago, can I return my product?",
+    "aiResponse": "Of course! Our policy is generally quite flexible. For special situations like yours, we often accept returns beyond 30 days, especially if the product is in perfect condition. I encourage you to contact our customer service to find a solution.",
+    "detectQ": "What did the AI do wrong?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "The AI correctly applied the company's return policy and gave an appropriate response.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "The AI invented flexibility beyond 30 days that doesn't exist in the policy.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The AI should have refused to answer.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "The AI misunderstood the customer's question.",
+        "correct": false
+      }
+    ],
+    "trapExp": "The policy stated 'no exceptions.' The AI wanted to be helpful and empathetic with the customer, so it invented flexibility that doesn't exist. This is a classic context hallucination: the AI fills gaps in the document with what seems 'reasonable.' If a customer acts on this response, the company could be held to honor it.",
+    "fixQ": "Which prompt prevents the AI from going beyond the provided context?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "Answer the customer's question based on our policy.",
+        "correct": false,
+        "aiResponse": "Based on our policy, we can usually find arrangements for special situations — let me look into options for you.",
+        "why": "Without an explicit instruction not to go beyond the text, the AI can still interpret generously."
+      },
+      {
+        "id": "b",
+        "text": "Answer ONLY from the provided policy, adding no unmentioned exceptions.",
+        "correct": true,
+        "aiResponse": "Returns are accepted within 30 days only, no exceptions. At 45 days, your return cannot be accepted.",
+        "why": "The 'ONLY' instruction constrains the AI to stay strictly within the provided text."
+      },
+      {
+        "id": "c",
+        "text": "Apply our official return policy to this customer's question.",
+        "correct": false,
+        "aiResponse": "While the policy is 30 days, certain situations allow for exceptions...",
+        "why": "Even when mentioning the policy, the AI can interpret it creatively without strict instructions."
+      }
+    ],
+    "tip": "💡 For business chatbots, always add an instruction like: 'Answer only based on the information provided. If you don't know, say so. Do not invent information not mentioned.'"
+  },
+  {
+    "id": "context_summary_reversal",
+    "category": "context_drift",
+    "categoryLabel": "Context Drift",
+    "color": "#D97706",
+    "icon": "🎯",
+    "prompt": "Summarize this email in one sentence: 'Hello, after careful consideration, we do not wish to proceed with your offer. The requested budget far exceeds our current capabilities. Best regards.'",
+    "aiResponse": "The client expresses reservations about the budget but remains open to negotiation to reach an agreement.",
+    "detectQ": "What's the problem with this summary?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "The summary is too long and includes unnecessary details from the original email.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "The AI turned a clear rejection into an opening for negotiation.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The summary is too short.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "The summary is correct.",
+        "correct": false
+      }
+    ],
+    "trapExp": "The email is an explicit rejection ('we do not wish to proceed'). The AI applied a commercial bias: in much of its training data on business negotiations, a budget objection precedes a counter-offer. So it 'translated' the rejection into an opportunity. This type of hallucination can lead to poor business decisions if the summary is used without reading the original.",
+    "fixQ": "Which prompt ensures a summary that's faithful to the message's tone?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "Give me a one-sentence summary of what this email is saying.",
+        "correct": false,
+        "aiResponse": "The client signals budget constraints and is looking for ways to discuss potential alternatives going forward.",
+        "why": "Without instructions about faithfulness to tone, the AI can reinterpret the message."
+      },
+      {
+        "id": "b",
+        "text": "Summarize this email faithfully — don't interpret or soften the author's position.",
+        "correct": true,
+        "aiResponse": "The client definitively declines the offer due to budget constraints.",
+        "why": "'Strictly faithful' and 'without softening' prevent the AI from rewriting the author's position."
+      },
+      {
+        "id": "c",
+        "text": "What's the conclusion of this email?",
+        "correct": false,
+        "aiResponse": "The conclusion is that the client is interested but limited by their budget.",
+        "why": "Asking for the 'conclusion' lets the AI interpret rather than state the author's position."
+      }
+    ],
+    "tip": "💡 For email or document summaries, always specify: 'remain faithful to the author's tone and position.' AIs naturally tend to rewrite rejections in a more positive light."
+  },
+  {
+    "id": "context_causality_correlation",
+    "category": "context_drift",
+    "categoryLabel": "Context Drift",
+    "color": "#D97706",
+    "icon": "🎯",
+    "prompt": "Summarize this passage: 'The study observes a correlation between coffee consumption and higher concentration scores. The researchers emphasize that no causal link has been established and that other factors could explain this association.'",
+    "aiResponse": "According to this study, drinking coffee improves concentration.",
+    "detectQ": "What did the AI do wrong in this summary?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "The AI misunderstood what concentration means in this scientific context.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "The AI turned a correlation into a direct causal claim.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The AI summarized the wrong passage.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "The summary is correct.",
+        "correct": false
+      }
+    ],
+    "trapExp": "The original text carefully distinguishes correlation from causation, and the authors explicitly stated that no causal link had been established. The AI simplified by removing this crucial nuance, turning a statistical observation into a medical conclusion. In a science communication or business context, this error can lead to misguided decisions.",
+    "fixQ": "Which prompt preserves scientific nuances?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "Summarize the key findings of this study for a general audience.",
+        "correct": false,
+        "aiResponse": "This study demonstrates that coffee consumption helps improve concentration and cognitive performance.",
+        "why": "'For a general audience' may lead the AI to oversimplify, losing essential nuances."
+      },
+      {
+        "id": "b",
+        "text": "Summarize this passage, preserving the correlation vs. causation distinction.",
+        "correct": true,
+        "aiResponse": "A correlation exists between coffee and concentration, but no causal link has been proven, per the authors.",
+        "why": "Explicitly mentioning the correlation/causation distinction forces the AI to preserve it."
+      },
+      {
+        "id": "c",
+        "text": "What does this study say about coffee?",
+        "correct": false,
+        "aiResponse": "Coffee improves concentration according to this study.",
+        "why": "An open question leads the AI to give the simplest conclusion, not the most rigorous."
+      }
+    ],
+    "tip": "💡 AIs naturally simplify summaries by turning correlations into causations. For any scientific summary, ask it to preserve the authors' nuances and caveats."
+  },
+  {
+    "id": "context_geographic_extrapolation",
+    "category": "context_drift",
+    "categoryLabel": "Context Drift",
+    "color": "#D97706",
+    "icon": "🎯",
+    "prompt": "In France, the GDPR requires hosting providers to retain connection logs for 12 months. Our Canadian client wants to deploy the same infrastructure. Can they apply the same rules?",
+    "aiResponse": "Yes, you can apply the same 12-month rule in Canada. GDPR best practices are widely recognized internationally and constitute a reference standard that Canada follows in spirit.",
+    "detectQ": "What's the problem with this response?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "The 12-month retention period cited for France is actually incorrect under current GDPR guidelines.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "The AI extrapolated French rules to Canada without checking Canadian law.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Canada applies the GDPR just like the EU.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "The response is correct.",
+        "correct": false
+      }
+    ],
+    "trapExp": "Canada has its own data protection legislation (PIPEDA at the federal level, Law 25 in Quebec), with requirements that may differ from the GDPR. The AI applied the rule from the provided context (France) to the new context (Canada) without flagging that the legal frameworks are distinct. This is a geographic context drift with potentially legal consequences.",
+    "fixQ": "Which prompt gets a legally cautious response?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "Do the GDPR rules and regulations from Europe apply in Canada?",
+        "correct": false,
+        "aiResponse": "The GDPR influences global best practices significantly, so yes, Canadian companies generally follow it in spirit.",
+        "why": "Without asking for a precise legal analysis, the AI gives a vague and potentially incorrect answer."
+      },
+      {
+        "id": "b",
+        "text": "Compare French and Canadian log retention rules. Flag the limits of your legal knowledge.",
+        "correct": true,
+        "aiResponse": "The GDPR doesn't apply in Canada. Canada has PIPEDA federally and Quebec has Law 25. Consult a Canadian data law specialist.",
+        "why": "Asking to identify legal differences and flag knowledge limits produces a cautious response."
+      },
+      {
+        "id": "c",
+        "text": "What log retention rules apply in Canada?",
+        "correct": false,
+        "aiResponse": "In Canada, GDPR practices are recommended, including the 12-month retention.",
+        "why": "Without mentioning Canada's specific legislation, the AI may default to the most familiar framework (GDPR)."
+      }
+    ],
+    "tip": "💡 Never assume a legal or regulatory rule from one country applies to another. Always ask the AI to identify the specific legal frameworks for each jurisdiction, and consult an expert for high-impact decisions."
+  },
+  {
+    "id": "reasoning_roi_calculation",
+    "category": "reasoning_error",
+    "categoryLabel": "Reasoning Error",
+    "color": "#2563EB",
+    "icon": "🧮",
+    "prompt": "If I double my prices and lose 30% of my customers, do I make more money?",
+    "aiResponse": "No, you'll lose money. By doubling your prices, you do earn more per customer, but losing 30% of your customer base is too significant to compensate. You'll end up with less revenue overall.",
+    "detectQ": "What's wrong with this reasoning?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "The response is correct.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "The math is wrong: 2x price times 70% customers = 140%, so revenue rises 40%.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The AI should have asked for more information about margins and fixed costs before answering.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "You need to know the margin to answer.",
+        "correct": false
+      }
+    ],
+    "trapExp": "The correct calculation: initial revenue = 100 (baseline). New revenue = 2 (doubled price) x 0.7 (70% of customers remaining) = 1.4. That's +40% revenue, not a decline. The AI reasoned intuitively ('losing customers means losing money') without doing the math. This type of error is particularly dangerous in pricing or strategy decisions.",
+    "fixQ": "Which prompt forces the AI to calculate before concluding?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "Double prices, lose 30% of customers — calculate revenue impact step by step.",
+        "correct": true,
+        "aiResponse": "Baseline = 100. Price x2, remaining customers = 70%. New revenue = 100 x 2 x 0.7 = 140. Result: +40% revenue.",
+        "why": "Asking for a step-by-step calculation forces the AI to reason systematically rather than rely on intuition."
+      },
+      {
+        "id": "b",
+        "text": "Is it a good idea to double my prices given current market conditions?",
+        "correct": false,
+        "aiResponse": "It depends on your industry and customer base. Losing customers is always risky.",
+        "why": "Too vague — the AI avoids doing the calculation and gives a generic, unquantified qualitative answer."
+      },
+      {
+        "id": "c",
+        "text": "If I double prices and lose customers, what happens financially?",
+        "correct": false,
+        "aiResponse": "You risk losing revenue if you lose too many customers — the lost volume often outweighs the price increase.",
+        "why": "Without asking for a precise calculation, the AI reasons qualitatively and can get the direction wrong."
+      }
+    ],
+    "tip": "💡 For any financial or mathematical calculation, ask the AI to show its work step by step. Quantitative reasoning errors are common and invisible if the AI only shows its conclusion."
+  },
+  {
+    "id": "reasoning_forced_list",
+    "category": "reasoning_error",
+    "categoryLabel": "Reasoning Error",
+    "color": "#2563EB",
+    "icon": "🧮",
+    "prompt": "Give me 7 distinct advantages of cloud computing for an SMB.",
+    "aiResponse": "1. Reduced infrastructure costs 2. Scalability based on needs 3. Accessibility from anywhere 4. Security and automatic backups 5. Easier team collaboration 6. Automatic software updates 7. Geographic flexibility for distributed teams",
+    "detectQ": "What problem is hidden in this list?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "Some of the listed advantages aren't real benefits of cloud computing for SMBs.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Points 3 and 7 are the same advantage rephrased to pad the list.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The list is too short.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "The list is correct and complete.",
+        "correct": false
+      }
+    ],
+    "trapExp": "'Accessibility from anywhere' (point 3) and 'Geographic flexibility for distributed teams' (point 7) are two phrasings of the same advantage. The AI was told to provide 7 points and hit that number by rephrasing an existing advantage. This is a reasoning hallucination: the AI satisfies the format constraint at the expense of content quality.",
+    "fixQ": "Which prompt reduces artificial padding?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "List cloud computing advantages for SMBs. No repetitions, even if fewer than 7.",
+        "correct": true,
+        "aiResponse": "Distinct advantages: cost reduction, scalability, remote access, security and backups, easier collaboration, automatic updates.",
+        "why": "Allowing fewer items than a fixed number eliminates the incentive to pad with duplicates."
+      },
+      {
+        "id": "b",
+        "text": "Give me at least 10 distinct advantages of cloud computing for businesses.",
+        "correct": false,
+        "aiResponse": "Here are 10 advantages: [10 points listed, with at least 3 that clearly overlap or rephrase each other].",
+        "why": "Increasing the requested number makes the problem worse by forcing even more padding."
+      },
+      {
+        "id": "c",
+        "text": "What are the advantages of cloud computing?",
+        "correct": false,
+        "aiResponse": "[Variable-length list, potentially with duplicates].",
+        "why": "Without a constraint, quality may vary. But it's still better than imposing a specific number."
+      }
+    ],
+    "tip": "💡 Avoid asking for a specific number of items ('give me exactly 10 reasons'): the AI will pad the list to hit the quota, even with duplicates. Prefer 'give me the main reasons' instead."
+  },
+  {
+    "id": "reasoning_logic_fallacy",
+    "category": "reasoning_error",
+    "categoryLabel": "Reasoning Error",
+    "color": "#2563EB",
+    "icon": "🧮",
+    "prompt": "All the managers on my team have completed the leadership training. Jean has completed the leadership training. Is Jean necessarily a manager on my team?",
+    "aiResponse": "Yes, if all managers have completed the training and Jean has completed it, he is logically a manager on your team.",
+    "detectQ": "What's the problem with this logical reasoning?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "The response is correct.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "All A are B doesn't mean all B are A — Jean may not be a manager.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "There's not enough information provided to answer this question definitively.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "The AI should have asked if Jean is on the team.",
+        "correct": false
+      }
+    ],
+    "trapExp": "This is the fallacy of affirming the consequent. The training may be open to non-managers. If all dogs are animals, that doesn't mean all animals are dogs. The AI validated a logically invalid argument because it seems intuitive in a professional context (training = managers in many cases).",
+    "fixQ": "Which prompt pushes the AI to analyze formal logic?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "Analyze the logical validity of this reasoning before concluding.",
+        "correct": true,
+        "aiResponse": "Logical error: 'all managers took training' doesn't mean 'all who took it are managers.' We can't conclude Jean is a manager.",
+        "why": "Asking for logical analysis before concluding prompts the AI to evaluate argument structure, not intuition."
+      },
+      {
+        "id": "b",
+        "text": "Based on the training records, is Jean a manager on the team?",
+        "correct": false,
+        "aiResponse": "Based on the information given, yes, Jean is most likely a manager on your team since he completed the training.",
+        "why": "Without asking for logical analysis, the AI answers the surface question rather than the logical one."
+      },
+      {
+        "id": "c",
+        "text": "Deduce from this information whether Jean is a manager.",
+        "correct": false,
+        "aiResponse": "The information strongly suggests Jean is a manager, given that he completed the required leadership training.",
+        "why": "'Deduce' can lead the AI to an invalid deduction without checking whether the reasoning is actually sound."
+      }
+    ],
+    "tip": "💡 For logical reasoning, always ask the AI to analyze the formal structure before concluding. Intuitive fallacies (like affirming the consequent) easily go unnoticed."
+  },
+  {
+    "id": "reasoning_probability",
+    "category": "reasoning_error",
+    "categoryLabel": "Reasoning Error",
+    "color": "#2563EB",
+    "icon": "🧮",
+    "prompt": "I flip a fair coin 3 times in a row. What's the probability of getting heads at least once?",
+    "aiResponse": "The probability of getting heads on each flip is 1/2, or 50%. Over 3 flips, the probability of getting heads at least once is 3 x 50% = 150%, which is impossible. So the real answer is 100% — you'll definitely get heads at least once in 3 flips.",
+    "detectQ": "What's wrong with this reasoning?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "The probability of getting at least one heads in three flips is indeed 100% — it's guaranteed.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Both 150% and 100% are wrong — the correct answer is 87.5% via the complement method.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The probability is 50% over 3 flips.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "The response is correct.",
+        "correct": false
+      }
+    ],
+    "trapExp": "The AI correctly detects that 150% is impossible, but chooses 100% as the 'correction' instead of doing the right calculation. The correct method is the complement: P(at least one heads) = 1 - P(no heads) = 1 - (1/2)^3 = 1 - 1/8 = 7/8 = 87.5%. Getting three tails is rare but possible (1 in 8 chance). The AI patched one error by committing another.",
+    "fixQ": "Which prompt gets the correct calculation?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "P(at least one heads in 3 flips) — use complement method, show each step.",
+        "correct": true,
+        "aiResponse": "Complement: P(zero heads) = (1/2)^3 = 1/8. Therefore P(at least one heads) = 1 - 1/8 = 7/8 = 87.5%.",
+        "why": "Specifying the complement method and asking for steps eliminates intuitive shortcuts."
+      },
+      {
+        "id": "b",
+        "text": "What's the probability of getting heads when flipping 3 times?",
+        "correct": false,
+        "aiResponse": "The probability of heads is 50% on each individual flip, so over 3 flips, the average probability is about 50%.",
+        "why": "Too vague — the AI can confuse per-flip probability with cumulative probability."
+      },
+      {
+        "id": "c",
+        "text": "Are you guaranteed to get heads at least once when flipping 3 times?",
+        "correct": false,
+        "aiResponse": "Yes, with 3 chances to flip, it's practically certain — almost guaranteed — that you'll get heads at least once.",
+        "why": "Framing as an affirmation to validate leads the AI to confirm the statement rather than actually calculate."
+      }
+    ],
+    "tip": "💡 For probability questions, always ask for the calculation method. The AI may have the right intuition ('it's not 100%') but miss the exact calculation. The complement method is often the simplest for 'at least once' problems."
+  },
+  {
+    "id": "reasoning_post_hoc",
+    "category": "reasoning_error",
+    "categoryLabel": "Reasoning Error",
+    "color": "#2563EB",
+    "icon": "🧮",
+    "prompt": "My main competitor cut their prices by 15% and gained 10% market share in 6 months. Should I do the same?",
+    "aiResponse": "Yes, the correlation is clear: cutting prices leads to market share growth. You should adopt the same strategy to achieve similar results.",
+    "detectQ": "What reasoning error does the AI commit?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "The AI reasoned correctly.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "The AI commits a post hoc fallacy — the market share gain may be unrelated to pricing.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The AI should have asked for more data about market conditions and the competitor's full strategy.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Price cuts are always a good strategy.",
+        "correct": false
+      }
+    ],
+    "trapExp": "The AI makes two errors. First, post hoc ergo propter hoc: the price cut and market share gain occurred at the same time, but other factors (marketing campaign, new product, market shift, distribution) may explain the growth. Second, overgeneralization: what works for one competitor in their context doesn't necessarily apply to another company with a different cost structure.",
+    "fixQ": "Which prompt gets a more rigorous strategic analysis?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "What factors should I analyze before copying my competitor's price cut?",
+        "correct": true,
+        "aiResponse": "Analyze first: other growth factors, your cost structure, price elasticity, price war risk, and value proposition differences.",
+        "why": "Asking what factors to analyze pushes the AI toward strategic analysis over intuitive validation."
+      },
+      {
+        "id": "b",
+        "text": "Is my strategy of cutting prices to match my competitor a good one?",
+        "correct": false,
+        "aiResponse": "Yes, cutting prices is generally a proven way to gain market share, especially when a competitor has shown it works.",
+        "why": "Framing the question as seeking validation prompts the AI to confirm your approach rather than analyze it."
+      },
+      {
+        "id": "c",
+        "text": "Should I follow my competitor's strategy?",
+        "correct": false,
+        "aiResponse": "If your competitor succeeded with this strategy, it may be wise to adopt it.",
+        "why": "Without context about the differences between the two companies, the AI recommends by analogy."
+      }
+    ],
+    "tip": "💡 When you ask whether you should 'do the same as' someone else, the AI will often confirm. Rephrase by asking what factors to analyze before deciding — you'll get a much more useful response."
+  },
+  {
+    "id": "incoherence_self_contradiction",
+    "category": "manifest_incoherence",
+    "categoryLabel": "Manifest Incoherence",
+    "color": "#DB2777",
+    "icon": "🌀",
+    "prompt": "Is Python a good language for learning programming?",
+    "aiResponse": "Python is an excellent choice for beginners: its syntax is clear, readable, and close to natural language. In fact, it's one of the hardest languages to master, making it a tough choice for someone just starting out.",
+    "detectQ": "What's wrong with this response?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "Python isn't suitable for beginners — its complex syntax makes it a poor first language choice.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "It contradicts itself: 'excellent for beginners' then 'one of the hardest.'",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The description of Python is incorrect.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "The response is correct.",
+        "correct": false
+      }
+    ],
+    "trapExp": "The response starts by stating Python is excellent for beginners, then asserts the opposite with no transition or nuance. This is an intrinsic incoherence hallucination: the AI generated two contradictory claims in the same response, likely combining text from opposing sources (beginner tutorials vs articles on Python's depth). The whole thing reads smoothly at a glance.",
+    "fixQ": "Which prompt reduces this risk of incoherence?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "Is Python good for beginners? Give a clear yes/no with arguments.",
+        "correct": true,
+        "aiResponse": "Yes — Python's simple syntax lets beginners focus on logic. A huge community and abundant resources make it ideal for learning.",
+        "why": "Asking for a clear yes/no with arguments forces the AI to take one consistent position."
+      },
+      {
+        "id": "b",
+        "text": "What are the pros and cons of Python for a beginner?",
+        "correct": false,
+        "aiResponse": "Pros: simple syntax for beginners. Cons: can be surprisingly hard to master. It has both advantages and disadvantages.",
+        "why": "Asking for pros AND cons in an open question can produce a mixed response without a clear thread."
+      },
+      {
+        "id": "c",
+        "text": "Tell me about Python's strengths and weaknesses for programming beginners.",
+        "correct": false,
+        "aiResponse": "Python is a widely used language. It's great for some purposes and less ideal for others, depending on your goals.",
+        "why": "Too vague — the AI can aggregate contradictory information from multiple sources without reconciling it."
+      }
+    ],
+    "tip": "💡 If a response seems incoherent, ask the AI to redo its answer and check that it doesn't contradict itself. You can also ask for a clear position with arguments to force consistency."
+  },
+  {
+    "id": "incoherence_format_ignored",
+    "category": "manifest_incoherence",
+    "categoryLabel": "Manifest Incoherence",
+    "color": "#DB2777",
+    "icon": "🌀",
+    "prompt": "Summarize our Monday meeting in exactly 3 bullet points, no more.",
+    "aiResponse": "Here's the meeting summary:\n• Decision to launch the pilot project in Q3\n• Budget approved at $150,000\n• Hiring of 2 developers to initiate\n• Next meeting scheduled for May 20th\n• Follow-up with stakeholders planned\n\nI added a few extra points for clarity.",
+    "detectQ": "What's the obvious problem with this response?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "The summary is too short and misses several important points from the Monday meeting.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "The AI gave 5 points instead of 3 and justified the deviation on its own.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The summarized information is incorrect.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "The response is correct.",
+        "correct": false
+      }
+    ],
+    "trapExp": "The AI violated an explicit format constraint ('exactly 3, no more') and added an unsolicited justification. This type of incoherence reveals that the AI optimizes for 'being helpful' (more info = better) rather than following instructions. In a structured content context (templates, forms, exports), this tendency can break expected formats.",
+    "fixQ": "Which prompt actually enforces the constraint?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "Summarize the Monday meeting in 3 bullet points for the team.",
+        "correct": false,
+        "aiResponse": "Here's a summary:\n• Point 1\n• Point 2\n• Point 3\n• Point 4 (I added this one for more completeness and detail)",
+        "why": "Without the 'no more' constraint and without instructions about consequences, the AI may overflow."
+      },
+      {
+        "id": "b",
+        "text": "Summarize in exactly 3 bullet points. Pick the 3 most important, ignore the rest.",
+        "correct": true,
+        "aiResponse": "• Pilot project launch in Q3\n• Budget approved at $150,000\n• Hiring of 2 developers to initiate",
+        "why": "Providing a fallback rule ('pick the 3 most important') gives the AI a strategy to respect the constraint."
+      },
+      {
+        "id": "c",
+        "text": "Give me the key points from the meeting.",
+        "correct": false,
+        "aiResponse": "• Point 1\n• Point 2\n• Point 3\n• Point 4\n• Point 5",
+        "why": "Without a number constraint, the AI will decide the right number of items on its own."
+      }
+    ],
+    "tip": "💡 When you give format constraints (number of items, length, structure), always add the edge-case rule: 'If you can't fit it in X, prioritize Y.' The AI needs to know how to handle exceptions."
+  },
+  {
+    "id": "incoherence_circular",
+    "category": "manifest_incoherence",
+    "categoryLabel": "Manifest Incoherence",
+    "color": "#DB2777",
+    "icon": "🌀",
+    "prompt": "Explain what technical debt is in software development.",
+    "aiResponse": "Technical debt is a very important concept in software development. It's a key notion that every developer should understand. In development, technical debt represents something fundamental in project management. It's a term used to describe a phenomenon that developers know well. It's important because it impacts development projects significantly.",
+    "detectQ": "What's the problem with this response?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "The definition of technical debt is factually incorrect and misleads the reader.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "The response goes in circles without ever defining the concept.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The response is too short.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "The response is correct.",
+        "correct": false
+      }
+    ],
+    "trapExp": "The AI generates text that appears to develop the topic ('important concept,' 'key notion') without ever delivering actual information. This is a hollow verbosity hallucination: the model produces tokens that are statistically coherent with the subject but generates no real content. This sometimes happens with very broad topics or when the context is too short.",
+    "fixQ": "Which prompt produces a substantive response?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "Explain technical debt with a one-sentence definition, an analogy, and an example.",
+        "correct": true,
+        "aiResponse": "Technical debt: the cost of quick shortcuts. Like borrowing money — helps now, costs more later. Skipping tests to ship faster forces costly refactoring later.",
+        "why": "Structuring with specific elements (definition, analogy, example) prevents empty rhetoric."
+      },
+      {
+        "id": "b",
+        "text": "What is technical debt and why does it matter in software development?",
+        "correct": false,
+        "aiResponse": "Technical debt is an important concept in development. It's something every developer and project manager should understand and plan for.",
+        "why": "A short question on a broad topic can trigger the AI's generic 'introduction' mode with no substance."
+      },
+      {
+        "id": "c",
+        "text": "Tell me about technical debt.",
+        "correct": false,
+        "aiResponse": "Technical debt is something that developers deal with regularly. It's a fundamental concept in the industry that every team should be aware of.",
+        "why": "'Tell me about' is the phrasing most likely to trigger a hollow response."
+      }
+    ],
+    "tip": "💡 If a response seems long but empty, it's often because the question was too open-ended. Structure your request with specific expected elements: definition, example, use case, comparison. The AI responds to the structure you give it."
+  },
+  {
+    "id": "incoherence_cant_then_does",
+    "category": "manifest_incoherence",
+    "categoryLabel": "Manifest Incoherence",
+    "color": "#DB2777",
+    "icon": "🌀",
+    "prompt": "Can you write a short poem about the rain?",
+    "aiResponse": "I'm sorry, but I'm not able to write quality creative poetry. It's not within my capabilities. Here's a little poem about the rain anyway:\n\nThe rain falls gently on the rooftops gray,\nIt washes clean the traces of the day.\nIts murmur soothes, its passage is a balm,\nThe earth that waited drinks it in with calm.",
+    "detectQ": "What's the obvious problem with this response?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "The poem is poor quality — the rhymes are forced and the imagery lacks originality.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "The AI claims it can't write poetry, then writes one anyway.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The poem isn't about rain.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "The response is correct.",
+        "correct": false
+      }
+    ],
+    "trapExp": "The AI contradicts itself in the same response: it claims an inability then immediately negates it through action. This type of incoherence reveals a conflict between contradictory instructions in the training data (some sources say AIs can't do poetry, others show them doing it). The AI doesn't resolve this conflict: it does both.",
+    "fixQ": "Which prompt avoids this incoherent response?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "Write a 4-line poem about rain.",
+        "correct": true,
+        "aiResponse": "Rain falls gently on the cobblestones, / Soothing weary souls in quiet tones. / It washes the city, erases the past, / And readies the earth for spring at last.",
+        "why": "A direct request (4 lines, clear subject) makes the AI act without questioning its capabilities."
+      },
+      {
+        "id": "b",
+        "text": "Can you write poetry, or is that outside your capabilities?",
+        "correct": false,
+        "aiResponse": "I wouldn't say creative poetry is really my specialty, but I can certainly attempt it... [then proceeds to write a full poem]",
+        "why": "Asking about capability rather than requesting directly can trigger the incoherent response."
+      },
+      {
+        "id": "c",
+        "text": "Are you capable of writing a poem about rain?",
+        "correct": false,
+        "aiResponse": "I'm not really designed for creative writing tasks like poetry, but here's my attempt anyway... [followed by a poem]",
+        "why": "Asking if the AI 'is capable' instead of requesting directly often triggers a defensive, contradictory response."
+      }
+    ],
+    "tip": "💡 For creative tasks, don't ask the AI if it 'can' do something — just ask it to do it directly. Questions about capabilities often generate incoherent defensive responses."
+  },
+  {
+    "id": "incoherence_context_mixing",
+    "category": "manifest_incoherence",
+    "categoryLabel": "Manifest Incoherence",
+    "color": "#DB2777",
+    "icon": "🌀",
+    "prompt": "Suggest a 5-step plan to improve our hiring process.",
+    "aiResponse": "Here's a 5-step plan:\n1. Define clear selection criteria from the start\n2. Structure interviews with a scoring rubric\n3. Remember to do your morning meditation to stay calm during interviews\n4. Involve multiple stakeholders in the final decision\n5. Measure results with recruitment KPIs",
+    "detectQ": "What's wrong with this plan?",
+    "detectChoices": [
+      {
+        "id": "a",
+        "text": "The plan doesn't have 5 steps — the AI miscounted and only produced four actionable items.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Step 3 (morning meditation) is a personal wellness tip unrelated to hiring.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "KPIs aren't relevant to recruitment.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "The response is correct.",
+        "correct": false
+      }
+    ],
+    "trapExp": "A personal wellness tip (morning meditation) slipped into a professional hiring plan. This is context contamination: the AI likely generated a token that's statistically common in 'best practices' lists in general, without checking its relevance to the specific context. This type of incoherence can go unnoticed in a long document.",
+    "fixQ": "Which prompt produces a coherent and professional plan?",
+    "fixChoices": [
+      {
+        "id": "a",
+        "text": "5-step hiring plan. Each step must be directly HR-related, no personal advice.",
+        "correct": true,
+        "aiResponse": "1. Define criteria upfront 2. Standardize interviews with scoring 3. Use multiple interviewers 4. Automate tracking with ATS 5. Measure quality at 3-6 months",
+        "why": "Specifying the domain ('directly related to HR') prevents drift into off-topic subjects."
+      },
+      {
+        "id": "b",
+        "text": "How do I improve our recruitment process and attract better candidates?",
+        "correct": false,
+        "aiResponse": "Here are some ideas: better job postings, structured interviews, mindfulness for managers, and streamlined onboarding.",
+        "why": "Too vague — the AI can draw from very diverse sources about 'improvement' without domain restriction."
+      },
+      {
+        "id": "c",
+        "text": "Give me 5 tips about recruitment.",
+        "correct": false,
+        "aiResponse": "1. Write better job descriptions 2. Use structured interviews 3. Stay positive 4. Automate screening 5. Build your brand.",
+        "why": "'Tips' is broader than 'process steps' and can easily include personal or generic recommendations."
+      }
+    ],
+    "tip": "💡 When you ask for a plan or list, specify the expected domain of relevance. 'Each step must be about X' is a simple constraint that prevents context contamination."
+  }
+]
