@@ -3,6 +3,7 @@ import P from '../../utils/palette';
 import { formatDateLong, formatDateShort, tomorrowDate } from '../../utils/dates';
 import { generateReportImage, shareReportImage } from '../../utils/shareImage';
 import { generateReport, copyToClipboard } from '../../utils/share';
+import { trackReportShared } from '../../utils/analytics';
 
 export default function MissionReport({ answers, level, score, streak, agentName, total }) {
   const [shareState, setShareState] = useState('idle'); // idle | generating | shared | downloaded | copied
@@ -20,12 +21,14 @@ export default function MissionReport({ answers, level, score, streak, agentName
     try {
       const blob = await generateReportImage(shareData);
       const result = await shareReportImage(blob);
-      setShareState(result); // 'shared' or 'downloaded'
+      setShareState(result);
+      trackReportShared(result);
     } catch {
       // Fallback: copy text report
       const text = generateReport(shareData);
       await copyToClipboard(text);
       setShareState('copied');
+      trackReportShared('copied');
     }
     setTimeout(() => setShareState('idle'), 3500);
   }, [agentName, streak, answers, score, total, level]);
@@ -34,6 +37,7 @@ export default function MissionReport({ answers, level, score, streak, agentName
     const text = generateReport(shareData);
     await copyToClipboard(text);
     setShareState('copied');
+    trackReportShared('copied_text');
     setTimeout(() => setShareState('idle'), 3000);
   }, [agentName, streak, answers, score, total, level]);
 

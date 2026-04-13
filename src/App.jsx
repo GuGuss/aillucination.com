@@ -12,6 +12,10 @@ import {
   loadAgentName, saveAgentName,
   loadHistory, saveHistory,
 } from './utils/storage';
+import {
+  trackMissionStarted, trackDetect, trackFix,
+  trackMissionCompleted, trackHowToOpened,
+} from './utils/analytics';
 
 export default function App() {
   // Navigation
@@ -68,6 +72,7 @@ export default function App() {
     setFixSelection(null);
     setScore({ detect: 0, fix: 0 });
     setAnswers([]);
+    trackMissionStarted();
     setScreen('quiz');
   }, [playedData]);
 
@@ -78,7 +83,8 @@ export default function App() {
     if (choice.correct) {
       setScore(s => ({ ...s, detect: s.detect + 1 }));
     }
-  }, [detectSelection]);
+    trackDetect(choice.correct, questions[questionIndex]?.category);
+  }, [detectSelection, questions, questionIndex]);
 
   // Phase 2: player selects a fix choice
   const handleFix = useCallback((choice) => {
@@ -88,7 +94,8 @@ export default function App() {
       setScore(s => ({ ...s, fix: s.fix + 1 }));
     }
     setPhase(3);
-  }, [fixSelection]);
+    trackFix(choice.correct, questions[questionIndex]?.category);
+  }, [fixSelection, questions, questionIndex]);
 
   // Move to next question or finish
   const handleNext = useCallback(() => {
@@ -115,6 +122,9 @@ export default function App() {
       setStreak(updatedStreak.count);
       const updatedHistory = saveHistory(newAnswers);
       setHistory(updatedHistory);
+      const finalPct = Math.round(((score.detect + score.fix) / (questions.length * 2)) * 100);
+      const neutralized = newAnswers.filter(a => a.detectOk && a.fixOk).length;
+      trackMissionCompleted(finalPct, getLevel(finalPct).label, neutralized, questions.length);
       setScreen('results');
     } else {
       // Next question
@@ -143,6 +153,7 @@ export default function App() {
       {/* How to play popup */}
       {showHowTo && <HowToPlay onClose={() => setShowHowTo(false)} />}
 
+
       {/* Screens */}
       {screen === 'home' && (
         <HomeScreen onStart={startMission} streak={streak} />
@@ -161,7 +172,7 @@ export default function App() {
           onGoToPhase2={() => setPhase(2)}
           onFix={handleFix}
           onNext={handleNext}
-          onHowTo={() => setShowHowTo(true)}
+          onHowTo={() => { setShowHowTo(true); trackHowToOpened(); }}
         />
       )}
 
