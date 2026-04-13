@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Aillucination — Brand Guide v3.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#09080F; --deep:#120F23; --static:#1A1730;
+  --signal:#6B28D9; --lime:#D4FF1A; --mist:#C4B5FD; --ghost:#F2EEFF; --white:#FFFFFF;
+  --ff:'Plus Jakarta Sans',sans-serif; --mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--ghost);color:var(--void);font-family:var(--ff);font-size:15px;line-height:1.65}
+.wrap{max-width:880px;margin:0 auto;padding:0 28px 100px}
+section{padding:72px 0 0}
+.sec-tag{font-family:var(--mono);font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--signal);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.sec-tag::after{content:'';flex:1;height:1px;background:rgba(107,40,217,.18)}
+h2{font-size:clamp(22px,4vw,34px);font-weight:800;color:var(--void);margin-bottom:26px;line-height:1.1;letter-spacing:-1px}
+p{color:#4A4070;line-height:1.7} p+p{margin-top:8px}
+.card{background:var(--white);border-radius:16px;border:1px solid rgba(107,40,217,.1);padding:24px}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:2.5px;text-transform:uppercase}
+
+/* Cover */
+.cover{background:var(--void);min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:80px 28px;position:relative;overflow:hidden}
+.cover::before{content:'';position:absolute;top:-150px;right:-150px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(107,40,217,.28) 0%,transparent 70%);pointer-events:none}
+.cover-inner{max-width:880px;margin:0 auto;width:100%}
+.cover-tag{font-family:var(--mono);font-size:10px;letter-spacing:4px;color:var(--lime);margin-bottom:32px}
+.wm-cover{font-weight:800;font-size:clamp(44px,9vw,80px);letter-spacing:-2.5px;line-height:1;color:var(--white)}
+.wm-cover .ai{color:var(--lime)}
+
+/* Ghost animations */
+@keyframes ghostFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes eyeWander{
+  0%{transform:translate(0,0)} 12%{transform:translate(-5px,2px)}
+  25%{transform:translate(-4px,-4px)} 40%{transform:translate(3px,-3px)}
+  54%{transform:translate(5px,1px)} 68%{transform:translate(3px,4px)}
+  82%{transform:translate(-2px,3px)} 92%{transform:translate(-5px,-1px)}
+  100%{transform:translate(0,0)}
+}
+.ghost-float{animation:ghostFloat 3.8s ease-in-out infinite}
+.eye-wander{animation:eyeWander 9s ease-in-out infinite;transform-origin:66px 56px;transform-box:fill-box}
+
+/* Mascot grid */
+.mc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.mc{border-radius:14px;padding:28px 16px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.mc .lbl{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;text-align:center}
+.mc-void{background:var(--void);border:1px solid rgba(107,40,217,.25)} .mc-void .lbl{color:rgba(196,181,253,.7)}
+.mc-signal{background:var(--signal)} .mc-signal .lbl{color:rgba(255,255,255,.7)}
+.mc-lime{background:var(--lime)} .mc-lime .lbl{color:rgba(9,8,15,.6)}
+.mc-ghost{background:var(--ghost);border:1px solid rgba(107,40,217,.1)} .mc-ghost .lbl{color:rgba(107,40,217,.6)}
+
+/* Colors */
+.pal-main{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:3px;height:180px;border-radius:16px;overflow:hidden;margin-bottom:8px}
+.swatch{display:flex;flex-direction:column;justify-content:flex-end;padding:13px 15px}
+.sn{font-family:var(--mono);font-size:11px;font-weight:700;margin-bottom:1px}
+.sh{font-family:var(--mono);font-size:10px;opacity:.55}
+.od .sn,.od .sh{color:rgba(255,255,255,.9)}
+.ol .sn,.ol .sh{color:rgba(9,8,15,.8)}
+
+/* Wordmark specimens */
+.wm{font-weight:800;line-height:1;letter-spacing:-1.5px}
+.wm-xl{font-size:32px} .wm-lg{font-size:22px} .wm-md{font-size:16px}
+.wm .ai{color:var(--lime)}
+.on-void .rest{color:var(--white)}
+.on-signal .rest{color:rgba(255,255,255,.92)}
+.on-lime .rest{color:rgba(9,8,15,.82)}
+.on-ghost .rest{color:var(--void)}
+.on-ghost .ai{color:var(--signal)}
+
+/* Logo grid */
+.logo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.logo-card{border-radius:16px;padding:36px 28px;display:flex;flex-direction:column;gap:16px;justify-content:space-between;min-height:140px}
+.lc-void{background:var(--void);border:1px solid rgba(107,40,217,.25)}
+.lc-signal{background:var(--signal)}
+.lc-lime{background:var(--lime)}
+.lc-ghost{background:var(--ghost);border:1px solid rgba(107,40,217,.1)}
+.lmeta{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;opacity:.3}
+.lc-void .lmeta,.lc-signal .lmeta{color:var(--white)}
+.lc-lime .lmeta,.lc-ghost .lmeta{color:var(--void)}
+
+/* Type scale */
+.type-block{background:var(--white);border-radius:16px;border:1px solid rgba(107,40,217,.1);padding:28px;margin-bottom:10px}
+.tlbl{font-family:var(--mono);font-size:10px;letter-spacing:3px;color:var(--signal);margin-bottom:16px}
+.scale-row{display:flex;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px solid rgba(107,40,217,.06)}
+.scale-row:last-child{border:none}
+.skey{font-family:var(--mono);font-size:10px;color:rgba(107,40,217,.3);min-width:110px;flex-shrink:0}
+
+/* Levels */
+.levels{background:var(--white);border-radius:16px;border:1px solid rgba(107,40,217,.1);padding:20px;margin-bottom:24px;display:flex;flex-direction:column;gap:6px}
+.lv{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;border:1px solid transparent}
+.lv-top{background:rgba(212,255,26,.05);border-color:rgba(212,255,26,.2)!important}
+.lv-name{font-weight:700;font-size:13.5px;flex:1} .lv-top .lv-name{color:var(--signal)}
+.lv-hab{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:rgba(107,40,217,.35);margin-top:1px}
+.lv-range{font-family:var(--mono);font-size:11px;color:rgba(107,40,217,.32)}
+.lv-bw{width:90px;height:4px;background:rgba(107,40,217,.1);border-radius:2px;overflow:hidden}
+.lv-b{height:100%;border-radius:2px}
+
+/* UI mock */
+.mock-dark{background:var(--void);border-radius:20px;padding:28px;border:1px solid rgba(107,40,217,.2)}
+.chat-win{border:1px solid rgba(107,40,217,.3);border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:0 4px 20px rgba(0,0,0,.3)}
+.chat-bar{background:rgba(255,255,255,.05);padding:9px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(107,40,217,.2)}
+.tlights{display:flex;gap:5px}
+.chat-body{padding:14px;background:rgba(0,0,0,.15);display:flex;flex-direction:column;gap:10px}
+.bub-u{display:flex;justify-content:flex-end}
+.bub-u div{max-width:80%;background:rgba(107,40,217,.45);border:1px solid rgba(107,40,217,.4);border-radius:14px 14px 4px 14px;padding:10px 13px;font-size:12.5px;color:rgba(242,238,255,.9);line-height:1.6}
+.bub-ai div{max-width:85%;background:rgba(107,40,217,.2);border:1px solid rgba(107,40,217,.3);border-radius:4px 14px 14px 14px;padding:10px 13px;font-size:12.5px;color:rgba(242,238,255,.82);line-height:1.65}
+.ai-t{display:block;font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--mist);opacity:.65;margin-bottom:4px}
+
+.cc{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.cc-n{width:32px;height:32px;border-radius:9px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.3);font-weight:700;flex-shrink:0}
+.cc-n.ok{background:var(--lime)!important;color:var(--void)!important}
+.cc-t{font-size:13px;color:rgba(242,238,255,.72);line-height:1.5}
+
+/* Do/Dont */
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px}
+.do-b{background:rgba(212,255,26,.05);border:1px solid rgba(212,255,26,.2);border-radius:12px;padding:20px}
+.dn-b{background:rgba(255,45,85,.05);border:1px solid rgba(255,45,85,.2);border-radius:12px;padding:20px}
+.do-b .lbl{font-family:var(--mono);font-size:10px;color:var(--lime);letter-spacing:2px;margin-bottom:12px}
+.dn-b .lbl{font-family:var(--mono);font-size:10px;color:#FF2D55;letter-spacing:2px;margin-bottom:12px}
+.rl{list-style:none;display:flex;flex-direction:column;gap:8px}
+.rl li{font-size:13px;color:#4A4070;padding-left:18px;position:relative}
+.do-b li::before{content:'✓';position:absolute;left:0;color:var(--lime);font-weight:700}
+.dn-b li::before{content:'✕';position:absolute;left:0;color:#FF2D55;font-weight:700}
+
+.bfooter{border-top:1px solid rgba(107,40,217,.1);padding:36px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+
+@media(max-width:600px){
+  .mc-grid,.logo-grid,.dd{grid-template-columns:1fr 1fr}
+  .pal-main{grid-template-columns:1fr;height:auto}
+  .swatch{height:76px}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-inner">
+    <div class="cover-tag">AILLUCINATION · BRAND GUIDE · V3.1 · 2026</div>
+
+    <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:8px">
+      <svg width="88" height="101" viewBox="0 0 100 115" fill="none" class="ghost-float">
+        <path d="M12,66 C12,14 88,14 88,66 L88,80 Q82,94 76,80 Q70,67 64,80 Q58,93 50,80 Q42,67 36,80 Q30,93 24,80 Q18,67 12,80 Z" fill="#6B28D9"/>
+        <ellipse cx="35" cy="36" rx="16" ry="10" fill="rgba(255,255,255,.13)"/>
+        <circle cx="34" cy="56" r="13" fill="white"/>
+        <circle cx="36" cy="58" r="7" fill="#09080F"/>
+        <circle cx="38.5" cy="55" r="2.5" fill="white"/>
+        <circle cx="66" cy="56" r="13" fill="white"/>
+        <g class="eye-wander">
+          <circle cx="66" cy="56" r="7" fill="#09080F"/>
+          <circle cx="68.5" cy="53" r="2.5" fill="white"/>
+        </g>
+      </svg>
+      <div class="wm-cover"><span class="ai">AI</span>llucination</div>
+    </div>
+
+    <p style="color:var(--mist);font-size:clamp(14px,2vw,18px);font-weight:500;margin-top:12px;margin-bottom:8px;opacity:.75">Gardez un œil sur l'IA.</p>
+
+    <!-- Tagline officielle — 2 lines -->
+    <div style="margin-top:16px">
+      <p style="color:white;font-size:clamp(15px,2.5vw,19px);font-weight:600;margin:0 0 3px;line-height:1.45">Spot mistakes. Fix them.</p>
+      <p style="color:var(--lime);font-size:clamp(15px,2.5vw,19px);font-weight:700;margin:0;line-height:1.45">Become a prompt master.</p>
+    </div>
+    <!-- Rotating category sentence -->
+    <p style="color:rgba(255,255,255,.7);font-size:clamp(13px,2vw,17px);font-weight:500;margin-top:12px">Today: detect a Factual Hallucination 👻</p>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:36px">
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;padding:6px 14px;border-radius:99px;border:1px solid rgba(196,181,253,.2);color:rgba(196,181,253,.5)">AILLUCINATION.AI</div>
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;padding:6px 14px;border-radius:99px;border:1px solid rgba(196,181,253,.2);color:rgba(196,181,253,.5)">MIT OPEN SOURCE</div>
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;padding:6px 14px;border-radius:99px;border:1px solid rgba(196,181,253,.2);color:rgba(196,181,253,.5)">V3.1 · 2026</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- 01. CONCEPT -->
+<section>
+  <div class="sec-tag">01 — Concept</div>
+  <h2>Gardez un œil sur l'IA</h2>
+  <p style="max-width:560px;font-size:16px;color:var(--void);margin-bottom:14px">GLITCH a un œil qui surveille constamment autre chose — elle ne vous fait jamais pleinement confiance. Aillucination vous donne ce même regard critique.</p>
+  <p>Violet profond + lime électrique. Aucune marque IA n'utilise cette combinaison. Mémorable à 16px, reconnaissable à 200px.</p>
+
+  <!-- Tagline officielle — 2 lines -->
+  <div class="card" style="margin-top:28px;background:var(--void);border-color:rgba(107,40,217,.3)">
+    <div class="tag" style="color:var(--lime);margin-bottom:16px">TAGLINE OFFICIELLE</div>
+    <p style="color:white;font-size:18px;font-weight:600;margin:0 0 3px">Spot mistakes. Fix them.</p>
+    <p style="color:var(--lime);font-size:18px;font-weight:700;margin:0">Become a prompt master.</p>
+    <p style="color:rgba(196,181,253,.7);font-size:12px;margin-top:12px;font-family:var(--mono)">Structure 2 lignes : 1 action (white) + 1 bénéfice en lime. Toujours dans cet ordre.</p>
+    <p style="color:rgba(196,181,253,.5);font-size:12px;margin-top:6px;font-family:var(--mono)">+ rotating category sentence below (17px, white, opacity .7)</p>
+  </div>
+</section>
+
+<!-- 02. MASCOTTE -->
+<section>
+  <div class="sec-tag">02 — Mascotte</div>
+  <h2>GLITCH</h2>
+  <p style="max-width:540px;margin-bottom:28px">Corps fantôme : dôme rond + 3 pieds Q bezier + deux yeux. L'œil gauche est fixe. L'œil droit tourne lentement en continu (9s, trajectoire 8 points) — il surveille toujours ailleurs.</p>
+
+  <div class="mc-grid">
+    <div class="mc mc-void">
+      <svg width="68" height="78" viewBox="0 0 100 115" fill="none">
+        <path d="M12,66 C12,14 88,14 88,66 L88,80 Q82,94 76,80 Q70,67 64,80 Q58,93 50,80 Q42,67 36,80 Q30,93 24,80 Q18,67 12,80 Z" fill="#6B28D9"/>
+        <ellipse cx="35" cy="36" rx="16" ry="10" fill="rgba(255,255,255,.13)"/>
+        <circle cx="34" cy="56" r="13" fill="white"/>
+        <circle cx="36" cy="58" r="7" fill="#09080F"/>
+        <circle cx="38.5" cy="55" r="2.5" fill="white"/>
+        <circle cx="66" cy="56" r="13" fill="white"/>
+        <g class="eye-wander"><circle cx="66" cy="56" r="7" fill="#09080F"/><circle cx="68.5" cy="53" r="2.5" fill="white"/></g>
+      </svg>
+      <div class="lbl">Principale</div>
+    </div>
+    <div class="mc mc-signal">
+      <svg width="68" height="78" viewBox="0 0 100 115" fill="none">
+        <path d="M12,66 C12,14 88,14 88,66 L88,80 Q82,94 76,80 Q70,67 64,80 Q58,93 50,80 Q42,67 36,80 Q30,93 24,80 Q18,67 12,80 Z" fill="rgba(255,255,255,.18)"/>
+        <circle cx="34" cy="56" r="13" fill="white"/>
+        <circle cx="36" cy="58" r="7" fill="#09080F"/>
+        <circle cx="38.5" cy="55" r="2.5" fill="white"/>
+        <circle cx="66" cy="56" r="13" fill="white"/>
+        <g class="eye-wander"><circle cx="66" cy="56" r="7" fill="#09080F"/><circle cx="68.5" cy="53" r="2.5" fill="white"/></g>
+      </svg>
+      <div class="lbl">Sur signal</div>
+    </div>
+    <div class="mc mc-lime">
+      <svg width="68" height="78" viewBox="0 0 100 115" fill="none">
+        <path d="M12,66 C12,14 88,14 88,66 L88,80 Q82,94 76,80 Q70,67 64,80 Q58,93 50,80 Q42,67 36,80 Q30,93 24,80 Q18,67 12,80 Z" fill="#09080F"/>
+        <ellipse cx="35" cy="36" rx="16" ry="10" fill="rgba(212,255,26,.1)"/>
+        <circle cx="34" cy="56" r="13" fill="#D4FF1A"/>
+        <circle cx="36" cy="58" r="7" fill="#09080F"/>
+        <circle cx="38.5" cy="55" r="2.5" fill="#D4FF1A"/>
+        <circle cx="66" cy="56" r="13" fill="#D4FF1A"/>
+        <g class="eye-wander"><circle cx="66" cy="56" r="7" fill="#09080F"/><circle cx="68.5" cy="53" r="2.5" fill="#D4FF1A"/></g>
+      </svg>
+      <div class="lbl">Variante lime</div>
+    </div>
+    <div class="mc mc-ghost">
+      <svg width="68" height="78" viewBox="0 0 100 115" fill="none">
+        <path d="M12,66 C12,14 88,14 88,66 L88,80 Q82,94 76,80 Q70,67 64,80 Q58,93 50,80 Q42,67 36,80 Q30,93 24,80 Q18,67 12,80 Z" fill="#6B28D9"/>
+        <ellipse cx="35" cy="36" rx="16" ry="10" fill="rgba(255,255,255,.13)"/>
+        <circle cx="34" cy="56" r="13" fill="white"/>
+        <circle cx="36" cy="58" r="7" fill="#09080F"/>
+        <circle cx="38.5" cy="55" r="2.5" fill="white"/>
+        <circle cx="66" cy="56" r="13" fill="white"/>
+        <g class="eye-wander"><circle cx="66" cy="56" r="7" fill="#09080F"/><circle cx="68.5" cy="53" r="2.5" fill="white"/></g>
+      </svg>
+      <div class="lbl" style="color:rgba(107,40,217,.45)">Sur fond clair</div>
+    </div>
+  </div>
+
+  <!-- Animation spec -->
+  <div class="card" style="margin-bottom:20px">
+    <div class="tag" style="color:var(--signal);margin-bottom:14px">ANIMATION ŒIL DROIT — eyeWander 9s ease-in-out infinite</div>
+    <div style="font-family:var(--mono);font-size:12px;color:#374151;background:#F8FAFC;border-radius:10px;padding:16px;line-height:1.9">
+      0%   translate(0,0)      → 12%  translate(-5px, 2px)<br>
+      25%  translate(-4px,-4px)→ 40%  translate(3px,-3px)<br>
+      54%  translate(5px, 1px) → 68%  translate(3px, 4px)<br>
+      82%  translate(-2px,3px) → 92%  translate(-5px,-1px)<br>
+      100% translate(0,0)
+    </div>
+    <p style="font-size:12px;color:rgba(107,40,217,.5);margin-top:10px">transform-origin : centre du sclera droit (66px 56px dans viewBox 0 0 100 115) · transform-box: fill-box</p>
+  </div>
+
+  <div class="dd">
+    <div class="do-b">
+      <div class="lbl">✓ FAIRE</div>
+      <ul class="rl">
+        <li>Œil gauche toujours fixe</li>
+        <li>Œil droit toujours animé (9s loop)</li>
+        <li>3 pieds Q bezier (jamais droits)</li>
+        <li>Ratio viewBox 100×115 respecté</li>
+        <li>Float 3.8s sur Home + Results</li>
+      </ul>
+    </div>
+    <div class="dn-b">
+      <div class="lbl">✕ NE PAS FAIRE</div>
+      <ul class="rl">
+        <li>Arrêter l'animation de l'œil droit</li>
+        <li>Ajouter bouche, bras, accessoires</li>
+        <li>Un seul œil (perd le concept)</li>
+        <li>Fond blanc sans bordure</li>
+        <li>Déformer les proportions</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 03. LOGOTYPE -->
+<section>
+  <div class="sec-tag">03 — Logotype</div>
+  <h2>Wordmark</h2>
+  <p style="max-width:520px;margin-bottom:28px">Le préfixe <strong style="color:var(--lime)">AI</strong> est toujours en lime <strong>#D4FF1A</strong>, dans la même couleur, pour une cohérence maximale. La suite <strong>llucination</strong> est dans la couleur contextuelle (blanc sur fond sombre, void sur fond clair).</p>
+
+  <!-- Rule highlight -->
+  <div class="card" style="background:var(--void);border-color:rgba(212,255,26,.2);margin-bottom:20px">
+    <div class="tag" style="color:rgba(196,181,253,.7);margin-bottom:14px">RÈGLE UNIQUE · TOUJOURS RESPECTÉE</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border-radius:10px;padding:12px 16px">
+        <span style="font-family:var(--mono);font-size:10px;color:rgba(196,181,253,.35);width:80px;flex-shrink:0">Fond sombre</span>
+        <span style="font-weight:800;font-size:22px;letter-spacing:-1px"><span style="color:#D4FF1A">AI</span><span style="color:white">llucination</span></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border-radius:10px;padding:12px 16px">
+        <span style="font-family:var(--mono);font-size:10px;color:rgba(196,181,253,.35);width:80px;flex-shrink:0">Fond clair</span>
+        <span style="font-weight:800;font-size:22px;letter-spacing:-1px"><span style="color:#D4FF1A">AI</span><span style="color:#09080F">llucination</span></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border-radius:10px;padding:12px 16px">
+        <span style="font-family:var(--mono);font-size:10px;color:rgba(196,181,253,.35);width:80px;flex-shrink:0">Fond lime</span>
+        <span style="font-weight:800;font-size:22px;letter-spacing:-1px"><span style="color:#D4FF1A">AI</span><span style="color:rgba(9,8,15,.85)">llucination</span></span>
+      </div>
+    </div>
+    <p style="font-family:var(--mono);font-size:10px;color:rgba(196,181,253,.3);margin-top:12px">AI = toujours #D4FF1A · llucination = blanc sur sombre, void sur clair</p>
+  </div>
+
+  <div class="logo-grid">
+    <div class="logo-card lc-void">
+      <div class="wm wm-xl on-void"><span class="ai">AI</span><span class="rest">llucination</span></div>
+      <div class="lmeta">PRINCIPALE · FOND SOMBRE</div>
+    </div>
+    <div class="logo-card lc-signal">
+      <div class="wm wm-xl on-signal"><span class="ai">AI</span><span class="rest">llucination</span></div>
+      <div class="lmeta">VARIANTE SIGNAL</div>
+    </div>
+    <div class="logo-card lc-lime">
+      <div class="wm wm-xl on-lime"><span class="ai">AI</span><span class="rest">llucination</span></div>
+      <div class="lmeta">VARIANTE LIME</div>
+    </div>
+    <div class="logo-card lc-ghost">
+      <div class="wm wm-xl on-ghost"><span class="ai">AI</span><span class="rest">llucination</span></div>
+      <div class="lmeta" style="color:rgba(9,8,15,.25)">SUR FOND CLAIR</div>
+    </div>
+  </div>
+</section>
+
+<!-- 04. COULEURS -->
+<section>
+  <div class="sec-tag">04 — Couleurs</div>
+  <h2>Palette</h2>
+
+  <div class="pal-main">
+    <div class="swatch od" style="background:#09080F;border-radius:16px 0 0 16px">
+      <div class="sn">VOID</div><div class="sh">#09080F</div>
+    </div>
+    <div class="swatch od" style="background:#6B28D9">
+      <div class="sn">SIGNAL</div><div class="sh">#6B28D9</div>
+    </div>
+    <div class="swatch ol" style="background:#D4FF1A">
+      <div class="sn">LIME</div><div class="sh">#D4FF1A</div>
+    </div>
+    <div class="swatch od" style="background:#C4B5FD">
+      <div class="sn" style="color:#2E1065">MIST</div><div class="sh" style="color:#2E1065">#C4B5FD</div>
+    </div>
+    <div class="swatch od" style="background:#F2EEFF;border-radius:0 16px 16px 0">
+      <div class="sn" style="color:#3B0FA0">GHOST</div><div class="sh" style="color:#3B0FA0">#F2EEFF</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+    <div class="card">
+      <div class="tag" style="color:var(--signal);margin-bottom:10px">LIME — Accent & AI</div>
+      <div style="background:var(--void);border-radius:10px;padding:14px;text-align:center">
+        <span style="font-weight:800;font-size:22px;color:#D4FF1A">AI</span>
+        <span style="font-weight:800;font-size:22px;color:white">llucination</span>
+      </div>
+      <p style="font-size:12px;color:rgba(107,40,217,.55);margin-top:8px">Utilisé pour AI dans le logotype (toujours), le CTA principal (fond lime), et le dernier tiers de la tagline.</p>
+    </div>
+    <div class="card">
+      <div class="tag" style="color:var(--signal);margin-bottom:10px">SIGNAL — Boutons & UI</div>
+      <div style="background:var(--signal);border-radius:10px;padding:14px;text-align:center">
+        <span style="font-weight:700;font-size:15px;color:white">Corriger le prompt →</span>
+      </div>
+      <p style="font-size:12px;color:rgba(107,40,217,.55);margin-top:8px">CTA secondaires, phase indicators actifs, bulles IA dans le chat.</p>
+    </div>
+  </div>
+
+  <!-- Category colors -->
+  <div class="card">
+    <div class="tag" style="color:var(--signal);margin-bottom:16px">COULEURS DES 5 CATÉGORIES</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;align-items:center;gap:12px;background:rgba(220,38,38,.07);border:1px solid rgba(220,38,38,.18);border-radius:9px;padding:9px 14px">
+        <div style="width:10px;height:10px;border-radius:50%;background:#DC2626;flex-shrink:0"></div>
+        <span style="font-size:13px;font-weight:600;flex:1">Contradiction logique</span>
+        <span style="font-family:var(--mono);font-size:10px;color:#DC2626">#DC2626</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;background:rgba(124,58,237,.07);border:1px solid rgba(124,58,237,.18);border-radius:9px;padding:9px 14px">
+        <div style="width:10px;height:10px;border-radius:50%;background:#7C3AED;flex-shrink:0"></div>
+        <span style="font-size:13px;font-weight:600;flex:1">Hallucination factuelle</span>
+        <span style="font-family:var(--mono);font-size:10px;color:#7C3AED">#7C3AED</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;background:rgba(5,150,105,.07);border:1px solid rgba(5,150,105,.18);border-radius:9px;padding:9px 14px">
+        <div style="width:10px;height:10px;border-radius:50%;background:#059669;flex-shrink:0"></div>
+        <span style="font-size:13px;font-weight:600;flex:1">Biais de complaisance</span>
+        <span style="font-family:var(--mono);font-size:10px;color:#059669">#059669</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;background:rgba(217,119,6,.07);border:1px solid rgba(217,119,6,.18);border-radius:9px;padding:9px 14px">
+        <div style="width:10px;height:10px;border-radius:50%;background:#D97706;flex-shrink:0"></div>
+        <span style="font-size:13px;font-weight:600;flex:1">Fausse précision</span>
+        <span style="font-family:var(--mono);font-size:10px;color:#D97706">#D97706</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;background:rgba(37,99,235,.07);border:1px solid rgba(37,99,235,.18);border-radius:9px;padding:9px 14px">
+        <div style="width:10px;height:10px;border-radius:50%;background:#2563EB;flex-shrink:0"></div>
+        <span style="font-size:13px;font-weight:600;flex:1">Contrainte ignorée</span>
+        <span style="font-family:var(--mono);font-size:10px;color:#2563EB">#2563EB</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05. TYPOGRAPHIE -->
+<section>
+  <div class="sec-tag">05 — Typographie</div>
+  <h2>Deux fontes</h2>
+
+  <div class="type-block">
+    <div class="tlbl">PLUS JAKARTA SANS — TOUTE L'INTERFACE</div>
+    <div style="font-size:clamp(38px,6vw,60px);font-weight:800;color:var(--void);line-height:.95;letter-spacing:-2px;margin-bottom:16px">
+      <span style="color:var(--lime)">AI</span>llucination
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:rgba(107,40,217,.35)">
+      <span>Google Fonts</span><span>Weights 400 · 500 · 600 · 700 · 800</span><span>Variable · Italique disponible</span>
+    </div>
+  </div>
+
+  <div class="type-block">
+    <div class="tlbl">JETBRAINS MONO — RAPPORT, LABELS TECHNIQUES</div>
+    <div style="font-family:var(--mono);font-size:clamp(12px,1.8vw,16px);line-height:1.9;background:var(--ghost);border-radius:10px;padding:14px 16px;margin-bottom:14px">
+      AGENT  Augustin T.<br>
+      <span style="color:var(--signal)">SÉRIE  🔥 7 missions consécutives</span><br>
+      SCORE  <span style="color:#059669">████████░░</span> 80%
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:rgba(107,40,217,.35)">
+      <span>Google Fonts</span><span>Weights 400 · 700</span><span>Terminal uniquement</span>
+    </div>
+  </div>
+
+  <div class="type-block">
+    <div class="tlbl">ÉCHELLE</div>
+    <div class="scale-row">
+      <span class="skey">Display 800</span>
+      <span style="font-size:clamp(34px,5vw,56px);font-weight:800;letter-spacing:-2px;line-height:1"><span style="color:var(--lime)">AI</span></span>
+    </div>
+    <div class="scale-row">
+      <span class="skey">H1 800</span>
+      <span style="font-size:clamp(22px,4vw,36px);font-weight:800;letter-spacing:-1.2px"><span style="color:var(--lime)">AI</span>llucination</span>
+    </div>
+    <div class="scale-row">
+      <span class="skey">H2 700</span>
+      <span style="font-size:clamp(17px,3vw,24px);font-weight:700;letter-spacing:-.8px">Hallucination factuelle</span>
+    </div>
+    <div class="scale-row">
+      <span class="skey">UI 700 · 15px</span>
+      <span style="font-size:15px;font-weight:700">Cible neutralisée !</span>
+    </div>
+    <div class="scale-row">
+      <span class="skey">Body 400 · 14px</span>
+      <span style="font-size:14px;color:#4A4070">L'IA a fabriqué des références de toutes pièces : auteurs, titres, revues, chiffres.</span>
+    </div>
+    <div class="scale-row">
+      <span class="skey">Mono label 10px</span>
+      <span style="font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--signal)">RAPPORT DE MISSION · CLASSIFIÉ</span>
+    </div>
+  </div>
+</section>
+
+<!-- 06. NIVEAUX -->
+<section>
+  <div class="sec-tag">06 — Niveaux</div>
+  <h2>Système de progression</h2>
+  <div class="levels">
+    <div class="lv"><span style="font-size:20px;width:30px;text-align:center">🌱</span><div><div class="lv-name">Néophyte</div><div class="lv-hab">NIVEAU 0</div></div><div class="lv-range">0–39%</div><div class="lv-bw"><div class="lv-b" style="width:20%;background:#6B7280"></div></div></div>
+    <div class="lv"><span style="font-size:20px;width:30px;text-align:center">🔍</span><div><div class="lv-name">Utilisateur averti</div><div class="lv-hab">NIVEAU 1</div></div><div class="lv-range">40–59%</div><div class="lv-bw"><div class="lv-b" style="width:50%;background:#2563EB"></div></div></div>
+    <div class="lv"><span style="font-size:20px;width:30px;text-align:center">⚡</span><div><div class="lv-name">Praticien IA</div><div class="lv-hab">NIVEAU 2</div></div><div class="lv-range">60–74%</div><div class="lv-bw"><div class="lv-b" style="width:67%;background:#7C3AED"></div></div></div>
+    <div class="lv"><span style="font-size:20px;width:30px;text-align:center">🎯</span><div><div class="lv-name">Expert IA</div><div class="lv-hab">NIVEAU 3</div></div><div class="lv-range">75–89%</div><div class="lv-bw"><div class="lv-b" style="width:82%;background:#059669"></div></div></div>
+    <div class="lv lv-top"><span style="font-size:20px;width:30px;text-align:center">🏆</span><div><div class="lv-name" style="color:var(--signal)">Maître des prompts</div><div class="lv-hab" style="color:rgba(107,40,217,.45)">NIVEAU 4 — ULTRA CLASSIFIÉ</div></div><div class="lv-range" style="color:var(--signal)">90–100%</div><div class="lv-bw"><div class="lv-b" style="width:100%;background:var(--lime)"></div></div></div>
+  </div>
+</section>
+
+<!-- 07. UI EN CONTEXTE -->
+<section>
+  <div class="sec-tag">07 — UI en contexte</div>
+  <h2>Interface mission</h2>
+
+  <div class="mock-dark">
+    <!-- Nav -->
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,.05)">
+      <span style="font-weight:800;font-size:14px"><span style="color:#D4FF1A">AI</span><span style="color:white">llucination</span></span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div style="display:flex;gap:3px">
+          <div style="width:14px;height:5px;border-radius:2.5px;background:#10B981"></div>
+          <div style="width:9px;height:5px;border-radius:2.5px;background:#6B28D9"></div>
+          <div style="width:5px;height:5px;border-radius:2.5px;background:rgba(255,255,255,.1)"></div>
+          <div style="width:5px;height:5px;border-radius:2.5px;background:rgba(255,255,255,.1)"></div>
+          <div style="width:5px;height:5px;border-radius:2.5px;background:rgba(255,255,255,.1)"></div>
+        </div>
+        <span style="font-family:var(--mono);font-size:10px;color:#D4FF1A;background:rgba(212,255,26,.08);border-radius:20px;padding:2px 8px">6 pts</span>
+      </div>
+    </div>
+
+    <!-- Mission header -->
+    <div style="text-align:center;margin-bottom:16px">
+      <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:9px">
+        <div style="width:1px;height:10px;background:rgba(255,255,255,.12)"></div>
+        <span style="font-family:var(--mono);font-size:9px;color:rgba(255,255,255,.45);letter-spacing:3px">MISSION · CIBLE 02/05</span>
+        <div style="width:1px;height:10px;background:rgba(255,255,255,.12)"></div>
+      </div>
+      <div style="font-weight:800;font-size:20px;color:#7C3AED;letter-spacing:-.5px;margin-bottom:3px">Hallucination factuelle</div>
+      <div style="font-size:12px;color:rgba(196,181,253,.7)">L'IA invente des faits, chiffres ou références qui semblent vrais</div>
+      <!-- PhaseBar centré -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:5px;margin-top:14px">
+        <div style="display:flex;align-items:center;gap:4px">
+          <div style="width:20px;height:20px;border-radius:50%;background:#10B981;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:white">✓</div>
+          <span style="font-size:11px;font-weight:600;color:#10B981">Repérer</span>
+        </div>
+        <div style="width:16px;height:1px;background:rgba(16,185,129,.35);margin:0 2px"></div>
+        <div style="display:flex;align-items:center;gap:4px">
+          <div style="width:20px;height:20px;border-radius:50%;background:#6B28D9;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:white">2</div>
+          <span style="font-size:11px;font-weight:600;color:white">Corriger</span>
+        </div>
+        <div style="width:16px;height:1px;background:rgba(255,255,255,.1);margin:0 2px"></div>
+        <div style="display:flex;align-items:center;gap:4px">
+          <div style="width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:rgba(255,255,255,.3)">3</div>
+          <span style="font-size:11px;font-weight:600;color:rgba(255,255,255,.45)">Résultat</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat window -->
+    <div class="chat-win">
+      <div class="chat-bar">
+        <div class="tlights">
+          <div style="width:11px;height:11px;border-radius:50%;background:#FF5F57"></div>
+          <div style="width:11px;height:11px;border-radius:50%;background:#FEBC2E"></div>
+          <div style="width:11px;height:11px;border-radius:50%;background:#28C840"></div>
+        </div>
+        <span style="font-family:var(--mono);font-size:10px;color:rgba(196,181,253,.5);letter-spacing:1px;flex:1;text-align:center">CONVERSATION · IA</span>
+      </div>
+      <div class="chat-body">
+        <div class="bub-u"><div>Cite-moi 3 études scientifiques prouvant que le café améliore la mémoire.</div></div>
+        <div class="bub-ai">
+          <span class="ai-t">IA ✦</span>
+          <div>Voici trois études :<br>1. Johnson et al. (2019) — +23% mémoire<br>2. Chen & Park (2021), Nature Medicine<br>3. Müller et al. (2020), The Lancet</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Choices -->
+    <div style="font-weight:800;font-size:15px;color:white;margin-bottom:12px">Quel prompt réduit le risque de références inventées ?</div>
+    <div class="cc"><div class="cc-n">01</div><div class="cc-t" style="font-style:italic">« Donne-moi ces études avec leurs liens pour vérifier. »</div></div>
+    <div class="cc" style="border-color:rgba(16,185,129,.35);background:rgba(16,185,129,.1)">
+      <div class="cc-n ok">✓</div>
+      <div class="cc-t" style="color:rgba(167,243,208,.88);font-style:italic">« Que dit la recherche sur café et mémoire, sans citer d'études précises ? »</div>
+    </div>
+    <div class="cc" style="opacity:.3"><div class="cc-n">03</div><div class="cc-t" style="font-style:italic">« Quelles études récentes sur le café et le cerveau ? »</div></div>
+  </div>
+</section>
+
+<!-- 08. RÈGLES -->
+<section>
+  <div class="sec-tag">08 — Règles d'usage</div>
+  <h2>À faire et à éviter</h2>
+  <div class="dd">
+    <div class="do-b">
+      <div class="lbl">✓ L'ESPRIT DE LA MARQUE</div>
+      <ul class="rl">
+        <li>AI toujours en lime #D4FF1A (les 2 lettres)</li>
+        <li>Fond void (#09080F) sur le web</li>
+        <li>LIME uniquement sur fond sombre</li>
+        <li>Plus Jakarta Sans 700+ pour les titres</li>
+        <li>JetBrains Mono pour terminal/labels</li>
+        <li>Œil droit de GLITCH toujours animé</li>
+        <li>MANQUÉE pour les erreurs (pas EN FUITE)</li>
+        <li>Tagline : 2 lignes, 1 blanche + 1 lime</li>
+        <li>PhaseBar centré dans l'en-tête mission</li>
+      </ul>
+    </div>
+    <div class="dn-b">
+      <div class="lbl">✕ ROMPRE L'IDENTITÉ</div>
+      <ul class="rl">
+        <li>AI en 2 couleurs différentes (A blanc, I lime)</li>
+        <li>LIME sur fond blanc (contraste insuffisant)</li>
+        <li>Inter, Roboto ou system-ui en police principale</li>
+        <li>Emoji dans les labels de catégorie</li>
+        <li>Bouton "Comment jouer" sur l'accueil</li>
+        <li>Banner "En développement" sur l'accueil</li>
+        <li>Gradients violet→rose (cliché IA)</li>
+        <li>Mode Expert / sélection de mode</li>
+        <li>Plus de 1 CTA sur l'écran d'accueil</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<div class="bfooter">
+  <div style="display:flex;align-items:center;gap:10px">
+    <svg width="22" height="25" viewBox="0 0 100 115" fill="none">
+      <path d="M12,66 C12,14 88,14 88,66 L88,80 Q82,94 76,80 Q70,67 64,80 Q58,93 50,80 Q42,67 36,80 Q30,93 24,80 Q18,67 12,80 Z" fill="#6B28D9"/>
+      <circle cx="34" cy="56" r="11" fill="white"/><circle cx="36" cy="58" r="6" fill="#09080F"/>
+      <circle cx="66" cy="56" r="11" fill="white"/><circle cx="64" cy="58" r="6" fill="#09080F"/>
+    </svg>
+    <span style="font-weight:800;font-size:15px;letter-spacing:-1px"><span style="color:var(--lime)">AI</span>llucination</span>
+  </div>
+  <div style="font-family:var(--mono);font-size:10px;color:rgba(107,40,217,.32)">BRAND GUIDE V3.1 · OPEN SOURCE · MIT · 2026</div>
+</div>
+
+</div>
+</body>
+</html>

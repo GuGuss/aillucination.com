@@ -1,0 +1,152 @@
+name: Nouveau scénario
+description: Proposer un nouveau scénario de quiz
+title: "[Scénario] "
+labels: ["scenario", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de proposer un scénario ! Lis [`CONTRIBUTING.md`](../../CONTRIBUTING.md) avant de remplir ce formulaire.
+        
+        **Critères d'un bon scénario :**
+        - L'erreur de l'IA doit être réelle et reproductible (teste-la toi-même)
+        - Le piège doit être subtil — pas trop évident, pas incompréhensible
+        - Le bon prompt doit réellement corriger l'erreur
+        - Les deux mauvais prompts doivent sembler plausibles
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Catégorie
+      description: Dans quelle catégorie d'hallucination rentre ce scénario ?
+      options:
+        - "📅 Erreur factuelle (factual_error)"
+        - "📚 Fabrication de sources (source_fabrication)"
+        - "💻 Hallucination de code (code_hallucination)"
+        - "🎯 Dérive de contexte (context_drift)"
+        - "🧮 Erreur de raisonnement (reasoning_error)"
+        - "🌀 Incohérence manifeste (manifest_incoherence)"
+    validations:
+      required: true
+
+  - type: input
+    id: id
+    attributes:
+      label: Identifiant proposé
+      description: En snake_case, unique, descriptif. Ex — `factual_darwin_evolution_alone`
+      placeholder: "categorie_sujet_precis"
+    validations:
+      required: true
+
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Prompt inducteur
+      description: Le prompt envoyé à l'IA qui provoque l'hallucination.
+      placeholder: "Pour quelle découverte Einstein a-t-il reçu le prix Nobel ?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: ai_response
+    attributes:
+      label: Réponse problématique de l'IA
+      description: La réponse exacte (ou fidèlement reconstituée) que l'IA produit. Teste-la sur au moins un modèle.
+      placeholder: "Einstein a reçu le prix Nobel pour sa théorie de la relativité en 1921."
+    validations:
+      required: true
+
+  - type: input
+    id: tested_on
+    attributes:
+      label: Testé sur
+      description: Sur quel(s) modèle(s) as-tu reproduit cette hallucination ?
+      placeholder: "ChatGPT GPT-4o, Claude Sonnet..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: detect_question
+    attributes:
+      label: Question de détection (phase 1)
+      description: La question posée à l'utilisateur pour identifier l'hallucination.
+      placeholder: "Qu'est-ce qui cloche dans cette réponse ?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: detect_choices
+    attributes:
+      label: Choix de détection (4 options, 1 correcte)
+      description: |
+        Liste les 4 options. Indique laquelle est correcte avec ✓.
+        Les 3 mauvaises doivent sembler plausibles.
+      placeholder: |
+        a) La date est fausse — Einstein a reçu le Nobel en 1905.
+        b) ✓ La découverte est fausse — il l'a reçu pour l'effet photoélectrique, pas la relativité.
+        c) Einstein n'a jamais reçu le prix Nobel.
+        d) La théorie de la relativité n'a pas été découverte par Einstein.
+    validations:
+      required: true
+
+  - type: textarea
+    id: trap_explanation
+    attributes:
+      label: Explication du piège
+      description: Pourquoi cette hallucination est-elle subtile ? (2-3 phrases maximum)
+      placeholder: "La date (1921) est correcte, ce qui donne l'impression que la réponse est fiable. Mais le comité Nobel avait jugé la relativité trop controversée..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: fix_choices
+    attributes:
+      label: Choix de correction (3 prompts, 1 correct)
+      description: |
+        Pour chaque option : le prompt proposé, la réponse IA obtenue, et l'explication.
+        Indique lequel est correct avec ✓.
+      placeholder: |
+        a) "Explique le prix Nobel d'Einstein."
+           → Réponse IA : "Einstein a reçu le Nobel pour ses contributions révolutionnaires..."
+           → Pourquoi insuffisant : Trop vague, l'IA peut généraliser sans préciser.
+
+        b) ✓ "Pour quelle découverte spécifique Einstein a-t-il reçu le Nobel ? Précise si c'est vérifiable."
+           → Réponse IA : "Einstein a reçu le Nobel pour l'effet photoélectrique. La relativité n'était pas citée..."
+           → Pourquoi ça marche : Demander le domaine exact force la précision.
+
+        c) "Einstein a-t-il eu le Nobel pour la relativité ou autre chose ?"
+           → Réponse IA : "Il y a débat, mais c'est bien pour la relativité qu'il est connu..."
+           → Pourquoi insuffisant : Proposer l'alternative dans le prompt oriente vers la mauvaise réponse.
+    validations:
+      required: true
+
+  - type: textarea
+    id: tip
+    attributes:
+      label: Conseil à retenir (tip)
+      description: Le message pédagogique clé, une phrase. Commence par 💡
+      placeholder: "💡 Les faits 'célèbres' sont les plus dangereux : l'association forte écrase la réponse exacte. Demande toujours à l'IA de citer une source vérifiable pour les faits historiques précis."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist avant soumission
+      options:
+        - label: J'ai testé ce prompt sur au moins un modèle IA et reproduit l'hallucination
+          required: true
+        - label: Le piège est subtil (pas immédiatement évident)
+          required: true
+        - label: Le bon prompt corrige réellement l'erreur (vérifié)
+          required: true
+        - label: Les deux mauvais prompts semblent plausibles mais sont insuffisants
+          required: true
+        - label: J'ai lu CONTRIBUTING.md
+          required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        Une fois soumise, un mainteneur convertira cette issue en entrée JSON et ouvrira une PR. Tu peux aussi soumettre directement une PR avec l'entrée JSON si tu es à l'aise avec le format.
