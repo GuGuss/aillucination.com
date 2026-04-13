@@ -76,6 +76,28 @@ button {
   100% { transform: scale(1); box-shadow: none; }
 }
 
+@keyframes ctaGlow {
+  0%, 100% { box-shadow: 0 4px 24px rgba(212,255,26,.15); }
+  50% { box-shadow: 0 4px 32px rgba(212,255,26,.35), 0 0 60px rgba(212,255,26,.1); }
+}
+
+@keyframes scorePop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes levelReveal {
+  0% { opacity: 0; transform: scale(.8) translateY(10px); }
+  60% { opacity: 1; transform: scale(1.05) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
 input:focus {
   outline: 2px solid #6B28D9 !important;
   border-color: #6B28D9 !important;

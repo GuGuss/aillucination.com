@@ -1,7 +1,28 @@
+import { useState, useEffect } from 'react';
 import Glitch from '../components/mascot/Glitch';
 import MissionReport from '../components/report/MissionReport';
 import P from '../utils/palette';
 import Footer from '../components/ui/Footer';
+
+/** Hook: count from 0 to target over duration ms */
+function useCountUp(target, duration = 1200, delay = 0) {
+  const [value, setValue] = useState(0);
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      const start = performance.now();
+      const step = (now) => {
+        const t = Math.min((now - start) / duration, 1);
+        // ease-out cubic
+        const eased = 1 - Math.pow(1 - t, 3);
+        setValue(Math.round(eased * target));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, delay);
+    return () => clearTimeout(timeout);
+  }, [target, duration, delay]);
+  return value;
+}
 
 export default function ResultsScreen({
   pct,           // score percentage
@@ -15,6 +36,11 @@ export default function ResultsScreen({
   onRestart,
 }) {
   const total = answers.length;
+
+  // Animated counters
+  const animPct = useCountUp(pct, 1400, 300);
+  const animDetect = useCountUp(score.detect, 1000, 500);
+  const animFix = useCountUp(score.fix, 1000, 700);
 
   return (
     <div style={{ minHeight: '100vh', background: P.void }}>
@@ -39,19 +65,23 @@ export default function ResultsScreen({
             fontSize: 10, letterSpacing: 3,
             color: 'rgba(196,181,253,.5)', marginTop: 12, marginBottom: 8,
             fontFamily: "'JetBrains Mono', monospace",
+            animation: 'countUp .6s ease .1s both',
           }}>CLEARANCE GRANTED</div>
 
           <div style={{
-            fontWeight: 800, fontSize: 28,
+            fontWeight: 800, fontSize: 30,
             color: level.color,
             letterSpacing: '-.5px',
+            animation: 'levelReveal .8s ease .3s both',
+            textShadow: `0 0 30px ${level.color}40`,
           }}>
             {level.label} {level.emoji}
           </div>
 
           <div style={{
-            fontSize: 11, color: 'rgba(196,181,253,.28)',
+            fontSize: 11, color: 'rgba(196,181,253,.35)',
             fontFamily: "'JetBrains Mono', monospace", marginTop: 3,
+            animation: 'countUp .6s ease .5s both',
           }}>{level.habilitation}</div>
 
           {/* Streak */}
@@ -70,13 +100,13 @@ export default function ResultsScreen({
           {/* Score summary */}
           <div style={{ display: 'flex', justifyContent: 'center', gap: 28, marginTop: 24 }}>
             {[
-              { v: `${pct}%`, l: 'Score' },
-              { v: `${score.detect}/${total}`, l: 'Detected' },
-              { v: `${score.fix}/${total}`, l: 'Fixed' },
+              { v: `${animPct}%`, l: 'Score', delay: '.4s' },
+              { v: `${animDetect}/${total}`, l: 'Detected', delay: '.55s' },
+              { v: `${animFix}/${total}`, l: 'Fixed', delay: '.7s' },
             ].map(x => (
-              <div key={x.l}>
+              <div key={x.l} style={{ animation: `countUp .6s ease ${x.delay} both` }}>
                 <div style={{ fontSize: 28, fontWeight: 800, color: P.white }}>{x.v}</div>
-                <div style={{ fontSize: 11, color: 'rgba(196,181,253,.38)' }}>{x.l}</div>
+                <div style={{ fontSize: 11, color: 'rgba(196,181,253,.45)' }}>{x.l}</div>
               </div>
             ))}
           </div>
@@ -88,9 +118,9 @@ export default function ResultsScreen({
             maxWidth: 280, margin: '18px auto 0',
           }}>
             <div style={{
-              width: `${pct}%`, height: '100%',
+              width: `${animPct}%`, height: '100%',
               background: `linear-gradient(90deg, ${P.signal}, ${P.lime})`,
-              borderRadius: 3, transition: 'width 1.2s ease',
+              borderRadius: 3, transition: 'width .3s ease',
             }} />
           </div>
         </div>

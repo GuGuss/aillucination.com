@@ -107,23 +107,32 @@ export default function HomeScreen({ onStart, streak }) {
           </div>
         )}
 
-        {/* Single CTA — lime background, void text */}
+        {/* Social proof */}
+        <p style={{
+          fontSize: 12, color: 'rgba(196,181,253,.4)',
+          margin: '0 0 14px', letterSpacing: '.3px',
+          fontFamily: "'JetBrains Mono', monospace",
+        }}>
+          Free · No signup · 5 minutes
+        </p>
+
+        {/* CTA with breathing glow */}
         <button
           onClick={onStart}
           style={{
-            width: '100%', padding: '17px 17px 14px', borderRadius: 14,
+            width: '100%', padding: '18px 17px 15px', borderRadius: 14,
             border: 'none', background: P.lime, color: P.void,
             fontSize: 17, fontWeight: 800, cursor: 'pointer',
             fontFamily: 'inherit', letterSpacing: '-.3px',
-            boxShadow: '0 4px 24px rgba(212,255,26,.2)',
+            animation: 'ctaGlow 3s ease-in-out infinite',
           }}
         >
           Start the mission →
           <span style={{
             display: 'block', fontSize: 11, fontWeight: 500,
-            opacity: 0.6, marginTop: 3, letterSpacing: 0,
+            opacity: 0.55, marginTop: 3, letterSpacing: 0,
           }}>
-            5 daily targets · ~5 minutes
+            5 daily targets to neutralize
           </span>
         </button>
       </div>

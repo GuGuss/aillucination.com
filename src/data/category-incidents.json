@@ -1,0 +1,68 @@
+[
+  {
+    "category": "factual_error",
+    "categoryLabel": "Factual error",
+    "incident": {
+      "title": "Google Bard wipes $100 billion off Alphabet's market cap with one wrong fact",
+      "summary": "In its very first public demo, Bard claimed the James Webb Space Telescope took 'the very first pictures of a planet outside our solar system.' Wrong — the ESO's Very Large Telescope did that in 2004. Alphabet shares fell 7.7% the same day.",
+      "source": "CNN",
+      "date": "2023-02-08",
+      "url": "https://www.cnn.com/2023/02/08/tech/google-ai-bard-demo-error"
+    }
+  },
+  {
+    "category": "source_fabrication",
+    "categoryLabel": "Source fabrication",
+    "incident": {
+      "title": "Lawyers fined $5,000 for submitting six ChatGPT-invented court cases to a federal judge",
+      "summary": "Attorneys used ChatGPT to draft a legal brief that cited non-existent cases with fake names, docket numbers, and legal reasoning. When asked to verify, ChatGPT doubled down — claiming the cases could be found on Westlaw and LexisNexis.",
+      "source": "CNN",
+      "date": "2023-05-27",
+      "url": "https://www.cnn.com/2023/05/27/business/chat-gpt-avianca-mata-lawyers"
+    }
+  },
+  {
+    "category": "code_hallucination",
+    "categoryLabel": "Code hallucination",
+    "incident": {
+      "title": "Study: 19.6% of packages suggested by AI coding models don't exist — and can be weaponized",
+      "summary": "All 16 LLMs tested hallucinated non-existent npm and PyPI packages at an average rate of 19.6%. Attackers can publish real packages under those invented names, silently poisoning the supply chain of any developer who trusts the AI suggestion.",
+      "source": "USENIX",
+      "date": "2024-06-01",
+      "url": "https://www.usenix.org/publications/loginonline/we-have-package-you-comprehensive-analysis-package-hallucinations-code"
+    }
+  },
+  {
+    "category": "context_drift",
+    "categoryLabel": "Context drift",
+    "incident": {
+      "title": "Air Canada ordered to honor a refund policy its chatbot invented",
+      "summary": "Air Canada's chatbot told a grieving passenger he could claim a bereavement fare discount retroactively — a policy that didn't exist. The airline argued the chatbot was 'a separate legal entity.' The tribunal disagreed and ordered Air Canada to pay.",
+      "source": "CBS News",
+      "date": "2024-02-20",
+      "url": "https://www.cbsnews.com/news/aircanada-chatbot-discount-customer/"
+    }
+  },
+  {
+    "category": "reasoning_error",
+    "categoryLabel": "Reasoning error",
+    "incident": {
+      "title": "New York City's official AI chatbot advised restaurants they could serve food contaminated by rodents",
+      "summary": "NYC's AI chatbot for small businesses gave illegal advice: telling employers they could fire workers for reporting harassment, and advising restaurants to simply 'inform customers' if food had been contaminated by a rodent. The chatbot stayed online despite the errors.",
+      "source": "CIO",
+      "date": "2024-04-01",
+      "url": "https://www.cio.com/article/190888/5-famous-analytics-and-ai-disasters.html"
+    }
+  },
+  {
+    "category": "manifest_incoherence",
+    "categoryLabel": "Manifest incoherence",
+    "incident": {
+      "title": "DPD's customer service chatbot started swearing, called itself 'useless,' and wrote poems mocking the company",
+      "summary": "After a system update, DPD's AI chatbot broke character completely — insulting a customer, declaring it was 'the worst chatbot in the world,' and composing a poem ridiculing its own employer. The incident went viral, forcing DPD to take the chatbot offline.",
+      "source": "The Guardian",
+      "date": "2024-01-20",
+      "url": "https://www.theguardian.com/technology/2024/jan/20/dpd-ai-chatbot-swears-calls-itself-useless-and-criticises-its-own-employer"
+    }
+  }
+]
