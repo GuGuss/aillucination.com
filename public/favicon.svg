@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 115" fill="none">
+  <style>
+    @keyframes eyeWander {
+      0%   { transform: translate(0, 0); }
+      12%  { transform: translate(-5px, 2px); }
+      25%  { transform: translate(-4px, -4px); }
+      40%  { transform: translate(3px, -3px); }
+      54%  { transform: translate(5px, 1px); }
+      68%  { transform: translate(3px, 4px); }
+      82%  { transform: translate(-2px, 3px); }
+      92%  { transform: translate(-5px, -1px); }
+      100% { transform: translate(0, 0); }
+    }
+  </style>
+  <path d="M12,66 C12,14 88,14 88,66 L88,80 Q82,94 76,80 Q70,67 64,80 Q58,93 50,80 Q42,67 36,80 Q30,93 24,80 Q18,67 12,80 Z" fill="#6B28D9"/>
+  <ellipse cx="35" cy="36" rx="16" ry="10" fill="rgba(255,255,255,.13)"/>
+  <circle cx="34" cy="56" r="13" fill="#FFFFFF"/>
+  <circle cx="36" cy="58" r="7" fill="#09080F"/>
+  <circle cx="38.5" cy="55" r="2.5" fill="#FFFFFF"/>
+  <circle cx="66" cy="56" r="13" fill="#FFFFFF"/>
+  <g style="animation: eyeWander 9s ease-in-out infinite; transform-origin: 66px 56px; transform-box: fill-box;">
+    <circle cx="66" cy="56" r="7" fill="#09080F"/>
+    <circle cx="68.5" cy="53" r="2.5" fill="#FFFFFF"/>
+  </g>
+</svg>
