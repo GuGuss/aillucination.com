@@ -28,5 +28,5 @@ jobs:
               issue_number: context.issue.number,
               owner: context.repo.owner,
               repo: context.repo.repo,
-              body: '❌ **La validation de `scenarios.json` a échoué.**\n\nLance `python scripts/validate-scenarios.py` localement pour voir les erreurs détaillées.'
+              body: '❌ **Scenario validation failed.**\n\nRun `python scripts/validate-scenarios.py` locally to see detailed errors.'
             })

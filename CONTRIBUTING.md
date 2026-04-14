@@ -16,18 +16,52 @@ Open an issue with the **"New Scenario"** template or submit a PR that adds an e
 
 ### 2. Report a Bug
 
-Open an issue with the "Bug Report" template. Include:
+Open an issue with the **"Bug Report"** template. Include:
 - Browser and version
 - Steps to reproduce
 - Expected vs observed behavior
 
-### 3. Propose a Feature
-
-Open an issue with the "Feature Request" template before writing any code.
-
-### 4. Improve the Code
+### 3. Improve the Code
 
 Fork, create a branch, and submit a PR. Read the conventions below.
+
+---
+
+## Scenario Format
+
+Each scenario in `src/data/scenarios.json` must follow this schema:
+
+```json
+{
+  "id": "snake_case_unique",
+  "category": "factual_error | source_fabrication | code_hallucination | context_drift | reasoning_error | manifest_incoherence",
+  "categoryLabel": "Displayed label",
+  "color": "#hex",
+  "icon": "emoji",
+  "prompt": "The prompt that misleads the AI",
+  "aiResponse": "The problematic AI response",
+  "detectQ": "What's wrong with this response?",
+  "detectChoices": [
+    { "id": "a", "text": "...", "correct": false },
+    { "id": "b", "text": "...", "correct": true },
+    { "id": "c", "text": "...", "correct": false },
+    { "id": "d", "text": "...", "correct": false }
+  ],
+  "trapExp": "Explanation of the trap in 2-3 sentences.",
+  "fixQ": "Which prompt avoids this error?",
+  "fixChoices": [
+    { "id": "a", "text": "Insufficient prompt", "correct": false, "aiResponse": "Still problematic response", "why": "Why this isn't enough." },
+    { "id": "b", "text": "The correct prompt", "correct": true, "aiResponse": "Good response obtained", "why": "Why this prompt works." },
+    { "id": "c", "text": "Another insufficient prompt", "correct": false, "aiResponse": "Still problematic response", "why": "Why this isn't enough." }
+  ],
+  "tip": "💡 The takeaway tip."
+}
+```
+
+**Validate before committing:**
+```bash
+python scripts/validate-scenarios.py
+```
 
 ---
 

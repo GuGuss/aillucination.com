@@ -1,32 +1,32 @@
-## Type de changement
+## Type of change
 
-- [ ] Nouveau(x) scénario(s) — `scenario/`
-- [ ] Correction de scénario existant — `fix/`
-- [ ] Fonctionnalité — `feat/`
+- [ ] New scenario(s) — `scenario/`
+- [ ] Scenario fix — `fix/`
+- [ ] Feature — `feat/`
 - [ ] Bug fix — `fix/`
-- [ ] Autre
+- [ ] Other
 
 ---
 
 ## Description
 
-<!-- Décris brièvement ce que cette PR apporte -->
+<!-- Briefly describe what this PR brings -->
 
 ---
 
-## Scénarios ajoutés ou modifiés
+## Scenarios added or modified
 
-<!-- Si cette PR touche scenarios.json, liste les IDs concernés -->
+<!-- If this PR touches scenarios.json, list the relevant IDs -->
 
-| ID | Catégorie | Action |
+| ID | Category | Action |
 |---|---|---|
-| `factual_einstein_nobel` | Erreur factuelle | Ajout |
+| `factual_einstein_nobel` | Factual Error | Added |
 
 ---
 
 ## Checklist
 
-- [ ] `python scripts/validate-scenarios.py` passe sans erreur
-- [ ] Les nouveaux scénarios ont été testés sur au moins un modèle IA
-- [ ] Le code respecte les conventions de `CLAUDE.md`
-- [ ] Les messages de commit suivent le format `type: description`
+- [ ] `python scripts/validate-scenarios.py` passes without errors
+- [ ] New scenarios have been tested against at least one AI model
+- [ ] Code follows the conventions in `CLAUDE.md`
+- [ ] Commit messages follow the `type: description` format

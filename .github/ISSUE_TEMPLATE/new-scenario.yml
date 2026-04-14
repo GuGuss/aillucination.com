@@ -1,66 +1,66 @@
-name: Nouveau scénario
-description: Proposer un nouveau scénario de quiz
-title: "[Scénario] "
+name: New scenario
+description: Propose a new quiz scenario
+title: "[Scenario] "
 labels: ["scenario", "needs-review"]
 body:
   - type: markdown
     attributes:
       value: |
-        Merci de proposer un scénario ! Lis [`CONTRIBUTING.md`](../../CONTRIBUTING.md) avant de remplir ce formulaire.
+        Thanks for proposing a scenario! Please read [`CONTRIBUTING.md`](../../CONTRIBUTING.md) before filling out this form.
         
-        **Critères d'un bon scénario :**
-        - L'erreur de l'IA doit être réelle et reproductible (teste-la toi-même)
-        - Le piège doit être subtil — pas trop évident, pas incompréhensible
-        - Le bon prompt doit réellement corriger l'erreur
-        - Les deux mauvais prompts doivent sembler plausibles
+        **Criteria for a good scenario:**
+        - The AI error must be real and reproducible (test it yourself)
+        - The trap must be subtle — not too obvious, not incomprehensible
+        - The correct prompt must actually fix the error
+        - The two wrong prompts must seem plausible
 
   - type: dropdown
     id: category
     attributes:
-      label: Catégorie
-      description: Dans quelle catégorie d'hallucination rentre ce scénario ?
+      label: Category
+      description: Which hallucination category does this scenario fall into?
       options:
-        - "📅 Erreur factuelle (factual_error)"
-        - "📚 Fabrication de sources (source_fabrication)"
-        - "💻 Hallucination de code (code_hallucination)"
-        - "🎯 Dérive de contexte (context_drift)"
-        - "🧮 Erreur de raisonnement (reasoning_error)"
-        - "🌀 Incohérence manifeste (manifest_incoherence)"
+        - "👻 Factual Error (factual_error)"
+        - "📚 Source Fabrication (source_fabrication)"
+        - "💻 Code Hallucination (code_hallucination)"
+        - "🔄 Context Drift (context_drift)"
+        - "🧠 Reasoning Error (reasoning_error)"
+        - "🪞 Manifest Incoherence (manifest_incoherence)"
     validations:
       required: true
 
   - type: input
     id: id
     attributes:
-      label: Identifiant proposé
-      description: En snake_case, unique, descriptif. Ex — `factual_darwin_evolution_alone`
-      placeholder: "categorie_sujet_precis"
+      label: Proposed identifier
+      description: In snake_case, unique, descriptive. E.g. — `factual_darwin_evolution_alone`
+      placeholder: "category_specific_subject"
     validations:
       required: true
 
   - type: textarea
     id: prompt
     attributes:
-      label: Prompt inducteur
-      description: Le prompt envoyé à l'IA qui provoque l'hallucination.
-      placeholder: "Pour quelle découverte Einstein a-t-il reçu le prix Nobel ?"
+      label: Inducing prompt
+      description: The prompt sent to the AI that triggers the hallucination.
+      placeholder: "For which discovery did Einstein receive the Nobel Prize?"
     validations:
       required: true
 
   - type: textarea
     id: ai_response
     attributes:
-      label: Réponse problématique de l'IA
-      description: La réponse exacte (ou fidèlement reconstituée) que l'IA produit. Teste-la sur au moins un modèle.
-      placeholder: "Einstein a reçu le prix Nobel pour sa théorie de la relativité en 1921."
+      label: Problematic AI response
+      description: The exact (or faithfully reconstructed) response the AI produces. Test it on at least one model.
+      placeholder: "Einstein received the Nobel Prize for his theory of relativity in 1921."
     validations:
       required: true
 
   - type: input
     id: tested_on
     attributes:
-      label: Testé sur
-      description: Sur quel(s) modèle(s) as-tu reproduit cette hallucination ?
+      label: Tested on
+      description: Which model(s) did you reproduce this hallucination on?
       placeholder: "ChatGPT GPT-4o, Claude Sonnet..."
     validations:
       required: true
@@ -68,85 +68,85 @@ body:
   - type: textarea
     id: detect_question
     attributes:
-      label: Question de détection (phase 1)
-      description: La question posée à l'utilisateur pour identifier l'hallucination.
-      placeholder: "Qu'est-ce qui cloche dans cette réponse ?"
+      label: Detection question (phase 1)
+      description: The question asked to the user to identify the hallucination.
+      placeholder: "What's wrong with this response?"
     validations:
       required: true
 
   - type: textarea
     id: detect_choices
     attributes:
-      label: Choix de détection (4 options, 1 correcte)
+      label: Detection choices (4 options, 1 correct)
       description: |
-        Liste les 4 options. Indique laquelle est correcte avec ✓.
-        Les 3 mauvaises doivent sembler plausibles.
+        List the 4 options. Mark the correct one with a check mark.
+        The 3 wrong options must seem plausible.
       placeholder: |
-        a) La date est fausse — Einstein a reçu le Nobel en 1905.
-        b) ✓ La découverte est fausse — il l'a reçu pour l'effet photoélectrique, pas la relativité.
-        c) Einstein n'a jamais reçu le prix Nobel.
-        d) La théorie de la relativité n'a pas été découverte par Einstein.
+        a) The date is wrong — Einstein received the Nobel in 1905.
+        b) ✓ The discovery is wrong — he received it for the photoelectric effect, not relativity.
+        c) Einstein never received the Nobel Prize.
+        d) The theory of relativity was not discovered by Einstein.
     validations:
       required: true
 
   - type: textarea
     id: trap_explanation
     attributes:
-      label: Explication du piège
-      description: Pourquoi cette hallucination est-elle subtile ? (2-3 phrases maximum)
-      placeholder: "La date (1921) est correcte, ce qui donne l'impression que la réponse est fiable. Mais le comité Nobel avait jugé la relativité trop controversée..."
+      label: Trap explanation
+      description: Why is this hallucination subtle? (2-3 sentences maximum)
+      placeholder: "The date (1921) is correct, which makes the response seem reliable. But the Nobel committee had deemed relativity too controversial..."
     validations:
       required: true
 
   - type: textarea
     id: fix_choices
     attributes:
-      label: Choix de correction (3 prompts, 1 correct)
+      label: Fix choices (3 prompts, 1 correct)
       description: |
-        Pour chaque option : le prompt proposé, la réponse IA obtenue, et l'explication.
-        Indique lequel est correct avec ✓.
+        For each option: the proposed prompt, the AI response obtained, and the explanation.
+        Mark the correct one with a check mark.
       placeholder: |
-        a) "Explique le prix Nobel d'Einstein."
-           → Réponse IA : "Einstein a reçu le Nobel pour ses contributions révolutionnaires..."
-           → Pourquoi insuffisant : Trop vague, l'IA peut généraliser sans préciser.
+        a) "Explain Einstein's Nobel Prize."
+           → AI response: "Einstein received the Nobel for his revolutionary contributions..."
+           → Why insufficient: Too vague, the AI can generalize without being specific.
 
-        b) ✓ "Pour quelle découverte spécifique Einstein a-t-il reçu le Nobel ? Précise si c'est vérifiable."
-           → Réponse IA : "Einstein a reçu le Nobel pour l'effet photoélectrique. La relativité n'était pas citée..."
-           → Pourquoi ça marche : Demander le domaine exact force la précision.
+        b) ✓ "For which specific discovery did Einstein receive the Nobel? Specify if it's verifiable."
+           → AI response: "Einstein received the Nobel for the photoelectric effect. Relativity was not cited..."
+           → Why it works: Asking for the exact field forces precision.
 
-        c) "Einstein a-t-il eu le Nobel pour la relativité ou autre chose ?"
-           → Réponse IA : "Il y a débat, mais c'est bien pour la relativité qu'il est connu..."
-           → Pourquoi insuffisant : Proposer l'alternative dans le prompt oriente vers la mauvaise réponse.
+        c) "Did Einstein get the Nobel for relativity or something else?"
+           → AI response: "There is debate, but it is indeed for relativity that he is known..."
+           → Why insufficient: Suggesting the alternative in the prompt steers toward the wrong answer.
     validations:
       required: true
 
   - type: textarea
     id: tip
     attributes:
-      label: Conseil à retenir (tip)
-      description: Le message pédagogique clé, une phrase. Commence par 💡
-      placeholder: "💡 Les faits 'célèbres' sont les plus dangereux : l'association forte écrase la réponse exacte. Demande toujours à l'IA de citer une source vérifiable pour les faits historiques précis."
+      label: Takeaway tip
+      description: The key pedagogical message, one sentence. Start with a lightbulb emoji.
+      placeholder: "💡 'Famous' facts are the most dangerous: strong associations override the exact answer. Always ask the AI to cite a verifiable source for precise historical facts."
     validations:
       required: true
 
   - type: checkboxes
     id: checklist
     attributes:
-      label: Checklist avant soumission
+      label: Pre-submission checklist
       options:
-        - label: J'ai testé ce prompt sur au moins un modèle IA et reproduit l'hallucination
+        - label: I tested this prompt on at least one AI model and reproduced the hallucination
           required: true
-        - label: Le piège est subtil (pas immédiatement évident)
+        - label: The trap is subtle (not immediately obvious)
           required: true
-        - label: Le bon prompt corrige réellement l'erreur (vérifié)
+        - label: The correct prompt actually fixes the error (verified)
           required: true
-        - label: Les deux mauvais prompts semblent plausibles mais sont insuffisants
+        - label: The two wrong prompts seem plausible but are insufficient
           required: true
-        - label: J'ai lu CONTRIBUTING.md
+        - label: I have read CONTRIBUTING.md
           required: true
 
   - type: markdown
     attributes:
       value: |
         ---
-        Une fois soumise, un mainteneur convertira cette issue en entrée JSON et ouvrira une PR. Tu peux aussi soumettre directement une PR avec l'entrée JSON si tu es à l'aise avec le format.
+        Once submitted, a maintainer will convert this issue into a JSON entry and open a PR. You can also submit a PR directly with the JSON entry if you are comfortable with the format.

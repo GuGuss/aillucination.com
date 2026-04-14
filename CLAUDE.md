@@ -4,7 +4,7 @@ Interactive web quiz that teaches users to detect and fix AI assistant hallucina
 
 ## Reference Docs
 
-- Design system, colors, typography, editorial tone → `docs/brand-guide.md`
+- Design system, colors, typography, editorial tone → `docs/brand-guide.html`
 - Functional specs, user flows, quiz mechanics → `docs/spec.md`
 - Scenario quality criteria → `CONTRIBUTING.md`
 - Data source of truth → `src/data/scenarios.json` (English), `src/data/scenarios-fr.json` (French, preserved for i18n)
@@ -16,10 +16,9 @@ Interactive web quiz that teaches users to detect and fix AI assistant hallucina
 | Tool | Usage |
 |---|---|
 | React 18 + Vite 5 | UI + build |
-| Tailwind CSS 3 | Styling (utility-first, no custom CSS except global variables) |
-| Zustand 4 | Global state (progress, streak) |
-| Framer Motion 11 | Animations (quiz transitions, correct/incorrect feedback) |
-| React Router 6 | Screen navigation |
+| Vanilla CSS | Styling (CSS custom properties in index.css) |
+| useState + localStorage | State management + persistence |
+| Vercel | Deployment + analytics |
 
 No backend. No auth. Persistence via `localStorage` only.
 
@@ -28,27 +27,27 @@ No backend. No auth. Persistence via `localStorage` only.
 ```
 src/
 ├── data/
-│   ├── scenarios.json        # English — do not edit manually, see CONTRIBUTING.md
-│   └── scenarios-fr.json     # French — preserved for future i18n
+│   ├── scenarios.json          # English — source of truth, see CONTRIBUTING.md
+│   ├── scenarios-fr.json       # French — preserved for future i18n
+│   └── category-incidents.json # Category metadata
 ├── components/
-│   ├── quiz/                 # PhaseDetect, PhaseLearn, PhaseFix, QuizResult
-│   ├── home/                 # DailyGrid, CategoryCard
-│   ├── streak/               # StreakBadge, StreakModal
-│   └── ui/                   # Button, Badge, ProgressBar, AnimatedCheck
-├── hooks/
-│   ├── useStreak.js          # read/write streak in localStorage
-│   ├── useProgress.js        # daily progress (which categories completed)
-│   └── useScenario.js        # scenario selection by category + date-based rotation
-├── store/
-│   └── quizStore.js          # Zustand: current quiz state
-├── pages/
-│   ├── Home.jsx              # daily grid
-│   ├── Quiz.jsx              # full flow (3 phases)
-│   ├── Stats.jsx             # personal history
-│   └── About.jsx
+│   ├── mascot/                 # Glitch — animated ghost mascot
+│   ├── quiz/                   # HowToPlay
+│   ├── report/                 # MissionReport
+│   └── ui/                     # ChatWindow, ChoiceCard, FixChoiceCard, PhaseBar, etc.
+├── screens/
+│   ├── HomeScreen.jsx          # Daily mission launcher
+│   ├── QuizScreen.jsx          # Full quiz flow (3 phases)
+│   └── ResultsScreen.jsx       # Mission report + sharing
 ├── utils/
-│   ├── dateUtils.js          # scenario rotation: index = dayOfYear % total
-│   └── scoreUtils.js         # score calculation, unlocked badges
+│   ├── dates.js                # Date helpers for daily rotation
+│   ├── levels.js               # Level system + clearance labels
+│   ├── mission.js              # Daily mission generation
+│   ├── palette.js              # Color palette constants
+│   ├── share.js                # Text report generation
+│   ├── shareImage.js           # Image report generation
+│   ├── storage.js              # localStorage persistence
+│   └── analytics.js            # Vercel analytics helpers
 ├── App.jsx
 ├── main.jsx
 └── index.css
@@ -113,7 +112,7 @@ python scripts/validate-scenarios.py   # validate scenarios.json before commit
 - **Branches**: `feat/name`, `fix/name`, `scenario/name`
 - **Components**: PascalCase, one file per component
 - **Hooks**: camelCase prefixed with `use`
-- **Styling**: Tailwind only — no separate CSS files except `index.css` for global variables
-- **State**: Zustand for global state, `useState` for component-local state
+- **Styling**: Vanilla CSS with custom properties in `index.css`
+- **State**: `useState` for component state, `localStorage` for persistence
 - **No network calls**: everything is static (scenarios.json imported, localStorage for persistence)
 - **Validate** JSON before any commit touching `scenarios.json` with the Python script
