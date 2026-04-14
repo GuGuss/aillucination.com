@@ -1,12 +1,23 @@
-# Aillucination
+<p align="center">
+  <a href="https://aillucination.com">
+    <img src="docs/images/glitch.svg" alt="Glitch — the Aillucination mascot" width="100" />
+  </a>
+</p>
 
-**The AI makes mistakes. Learn to see them.**
+<h1 align="center">Aillucination</h1>
 
-An interactive daily quiz that teaches you to detect and fix AI hallucinations. Spot the errors, fix the prompts, become a prompt master.
+<p align="center">
+  <strong>The AI makes mistakes. Learn to see them.</strong><br>
+  An interactive daily quiz that teaches you to detect and fix AI hallucinations.
+</p>
 
-🌐 **[aillucination.com](https://aillucination.com)**
+<p align="center">
+  <a href="https://aillucination.com"><strong>🌐 Play now → aillucination.com</strong></a>
+</p>
 
-<!-- ![Aillucination Screenshot](docs/screenshot.png) -->
+<p align="center">
+  <img src="docs/images/home.png" alt="Aillucination — Home screen" width="720" />
+</p>
 
 ## How It Works
 
@@ -29,6 +40,14 @@ Complete your daily mission, build your streak, and share your mission report.
 | 🧠 **Reasoning Error** | The AI makes flawed logical deductions |
 | 🪞 **Manifest Incoherence** | The AI contradicts itself within the same response |
 
+## Mission Report
+
+After each mission, get a shareable report with your clearance level.
+
+<p align="center">
+  <img src="docs/images/report.png" alt="Aillucination — Mission report" width="720" />
+</p>
+
 ## Tech Stack
 
 - **React 18** + **Vite 5** — fast builds, modern DX
@@ -36,36 +55,6 @@ Complete your daily mission, build your streak, and share your mission report.
 - **Vercel** — deployment and analytics
 
 No backend. No auth. Pure static app with `localStorage` persistence.
-
-## Project Structure
-
-```
-src/
-├── data/
-│   ├── scenarios.json          # English scenarios (source of truth)
-│   ├── scenarios-fr.json       # French (preserved for future i18n)
-│   └── category-incidents.json # Category metadata
-├── components/
-│   ├── mascot/                 # Glitch ghost mascot
-│   ├── quiz/                   # HowToPlay
-│   ├── report/                 # MissionReport
-│   └── ui/                     # ChatWindow, ChoiceCard, FixChoiceCard, etc.
-├── screens/
-│   ├── HomeScreen.jsx          # Daily mission launcher
-│   ├── QuizScreen.jsx          # Full quiz flow (3 phases)
-│   └── ResultsScreen.jsx       # Mission report + sharing
-├── utils/
-│   ├── dates.js                # Date helpers for daily rotation
-│   ├── levels.js               # Level system + clearance labels
-│   ├── mission.js              # Daily mission generation
-│   ├── palette.js              # Color palette constants
-│   ├── share.js                # Text report generation
-│   ├── shareImage.js           # Image report generation
-│   └── storage.js              # localStorage persistence
-├── App.jsx
-├── main.jsx
-└── index.css
-```
 
 ## Getting Started
 
